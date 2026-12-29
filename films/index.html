@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Films for your status</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Tillana:wght@800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../offer.css">
+<style>
+h1{margin:0;white-space:normal}
+.wall.first{padding:10px 0 60px}
+.wall.first .hold{display:block}
+.say{font-size:19px}
+.which{display:flex;gap:8px;margin-top:18px}
+.which button{min-height:46px;padding:4px 16px 0;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600;font-size:17px;cursor:pointer}
+.which button[aria-pressed=true]{background:var(--ink);color:var(--chalk)}
+.row{gap:26px;padding-bottom:30px}
+.cal{width:min(74vw,290px);rotate:none!important;animation:none!important}
+.cal video,.cal img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--dado);box-shadow:0 12px 18px -8px rgba(14,34,64,.45)}
+.cal b{text-decoration:none}
+.does2{margin-top:12px;display:grid;gap:10px;justify-items:start}
+.does2 button,.does2 a{display:inline-flex;align-items:center;min-height:50px;padding:4px 18px 0;border:2px solid var(--ink);border-radius:4px;background:none;color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;cursor:pointer}
+.does2 .main{background:var(--yellow);border-color:var(--yellow);box-shadow:0 4px 0 #A87600}
+.does2 .main:active{transform:translateY(3px);box-shadow:0 1px 0 #A87600}
+.does2 button:disabled{opacity:1;cursor:default}
+.tell{min-height:1.5em;font-size:17px;font-weight:600}
+.dado p+p{margin-top:14px}
+@media (min-width:820px){.wall.first{padding:16px 0 90px}.row{grid-auto-columns:minmax(0,290px);justify-content:start;padding:0 max(var(--edge),calc((100vw - 1120px)/2 + var(--edge)))}}
+</style>
+<meta name="description" content="Two short films and a picture. Put one in your status and see who writes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNMADE">
+<meta property="og:title" content="Films for your WhatsApp status">
+<meta property="og:description" content="Two short films and a picture. Put one in your status and see who writes.">
+<meta property="og:url" content="https://shilpanshu.github.io/unmade/films/">
+<meta property="og:image" content="https://shilpanshu.github.io/unmade/films/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><b>UNMADE</b></header>
+<main>
+<section class="wall first">
+  <div class="hold">
+    <h1>Put one in your WhatsApp status.</h1>
+    <p class="say">Everybody who has your number can see it there for a day. Whoever knows a shop without a website, or a couple with a date, writes to you.</p>
+    <div class="which" id="which" role="group" aria-label="Language of the films"><button type="button" lang="hi" data-l="hi" aria-pressed="true">हिंदी</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+  </div>
+  <div class="row" id="row"></div>
+</section>
+<section class="dado">
+  <div class="hold">
+    <p class="lead">Somebody writes back? Send them the page.</p>
+    <p class="price"><a href="../" style="color:inherit">For a shop: shilpanshu.github.io/unmade</a></p>
+    <p class="price"><a href="../wedding/" style="color:inherit">For a wedding: shilpanshu.github.io/unmade/wedding</a></p>
+  </div>
+</section>
+</main>
+<script>
+const THINGS = [
+  { id: 'shop', ext: 'mp4', name: 'For shops', say: 'A film of 30 seconds.' },
+  { id: 'wedding', ext: 'mp4', name: 'For weddings', say: 'A film of 23 seconds.' },
+  { id: 'picture', ext: 'png', name: 'For shops, as a picture', say: 'Loads at once, also with a weak network.' },
+]
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e }
+const SHARE = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.png', { type: 'image/png' })] }) && matchMedia('(pointer:coarse)').matches } catch { return false } })()
+let lang = 'hi'
+function draw () {
+  document.querySelectorAll('#which button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang))
+  document.getElementById('row').replaceChildren(...THINGS.map(t => {
+    const file = `${t.id}-${lang}.${t.ext}`, box = el('div', 'cal'), does = el('div', 'does2'), tell = el('p', 'tell'); tell.setAttribute('role', 'status')
+    let pic; if (t.ext === 'mp4') { pic = el('video'); pic.controls = true; pic.playsInline = true; pic.preload = 'none'; pic.poster = `${t.id}-${lang}.jpg`; pic.src = file } else { pic = el('img'); pic.src = file; pic.alt = 'The picture for the status: Know a shop without a website?'; pic.width = 1080; pic.height = 1920; pic.loading = 'lazy' }
+    if (pic.setAttribute && t.ext === 'mp4') pic.setAttribute('aria-label', t.name)
+    if (SHARE) { // first the file, then a second press: phones share only right after a press
+      const b = el('button', 'main', 'Share it'); b.type = 'button'; let got = null
+      b.onclick = async () => {
+        if (got) { try { await navigator.share({ files: [got] }) } catch (e) { if (e.name !== 'AbortError') tell.textContent = 'Your phone does not allow it here. Save it and put it into the status yourself.' } return }
+        b.disabled = true
+        try { const r = await fetch(file); if (!r.ok) throw 0; const all = +r.headers.get('content-length') || 0, g = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await g.read(); if (done) break; parts.push(value); n += value.length; tell.textContent = all ? `Loading, ${Math.min(99, Math.round(n / all * 100))} of 100` : 'Loading' } got = new File(parts, 'unmade-' + file, { type: t.ext === 'mp4' ? 'video/mp4' : 'image/png' }); b.textContent = 'Now choose WhatsApp'; tell.textContent = 'It is loaded. Press once more, then WhatsApp, then My status.' } catch { tell.textContent = 'The network is too weak at the moment. Try once more.' }
+        b.disabled = false
+      }
+      does.append(b)
+    }
+    const a = el('a', SHARE ? '' : 'main', 'Save it'); a.href = file; a.download = 'unmade-' + file; does.append(a, tell)
+    const hang = el('div'); hang.innerHTML = '<svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg><span class="tin"></span>'
+    box.append(...hang.childNodes, pic, el('b', '', t.name), el('p', '', t.say), does); return box
+  }))
+}
+document.getElementById('which').onclick = e => { const b = e.target.closest('button'); if (b) { lang = b.dataset.l; draw() } }
+draw()
+</script>
+</body>
+</html>
