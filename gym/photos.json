@@ -1,0 +1,66 @@
+[
+  {
+    "file": "img/coach.webp",
+    "author": "Direct Media (StockSnap)",
+    "page": "https://stocksnap.io/photo/men-fitness-Q9DNPMZNQT",
+    "licence": "CC0 1.0",
+    "alt": "A coach guides the arm of an older man who holds a kettlebell at his shoulder",
+    "changes": "cropped or scaled, less colour, slightly cooler"
+  },
+  {
+    "file": "img/kettlebell.webp",
+    "author": "Direct Media (StockSnap)",
+    "page": "https://stocksnap.io/photo/male-fitness-AWCWRKFK77",
+    "licence": "CC0 1.0",
+    "alt": "A smiling man with a white beard holds a kettlebell out in front of him",
+    "changes": "cropped or scaled, less colour, slightly cooler"
+  },
+  {
+    "file": "img/hang.webp",
+    "author": "crfpics (Nappy)",
+    "page": "https://nappy.co/photo/fit-woman%2BtLDU9xllhURcfyG-paucG",
+    "licence": "CC0 1.0 (stated for all photos on https://nappy.co/license)",
+    "alt": "A woman hangs from a yellow bar outdoors and trains her arms and back",
+    "changes": "cropped above the hips, scaled, less colour, slightly brighter"
+  },
+  {
+    "file": "img/baat.webp",
+    "author": "appealdahal (WordPress Photo Directory)",
+    "page": "https://wordpress.org/photos/photo/6536a23986/",
+    "licence": "CC0 1.0",
+    "alt": "Three old iron shop weights on a stone slab in the sun",
+    "changes": "cropped or scaled, less colour, slightly cooler"
+  },
+  {
+    "file": "img/plate-25.webp",
+    "also": "img/plate-25-s.webp",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "red 25 kg weight plate with the name Bhaarshala"
+  },
+  {
+    "file": "img/plate-20.webp",
+    "also": "img/plate-20-s.webp",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "blue 20 kg weight plate with the name Bhaarshala"
+  },
+  {
+    "file": "img/plate-15.webp",
+    "also": "img/plate-15-s.webp",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "yellow 15 kg weight plate with the name Bhaarshala"
+  },
+  {
+    "file": "img/plate-10.webp",
+    "also": "img/plate-10-s.webp",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "green 10 kg weight plate with the name Bhaarshala"
+  }
+]

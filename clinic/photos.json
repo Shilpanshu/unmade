@@ -1,0 +1,50 @@
+[
+  {
+    "file": "img/waiting.webp",
+    "author": "Kevin Baharvand",
+    "page": "https://wordpress.org/photos/photo/473697e766/",
+    "licence": "CC0 1.0 (WordPress Photo Directory, read on the photo page)",
+    "alt": "Bright waiting room with a brown sofa, a lamp and two cat posters, a treatment chair behind a glass wall",
+    "changes": "cropped, light grade, WebP (left part with a brochure, a TV and a desk phone cut away)"
+  },
+  {
+    "file": "img/chair.webp",
+    "author": "Daniel Frank",
+    "page": "https://stocksnap.io/photo/chair-dentist-3J10QN5PTS",
+    "licence": "CC0 (StockSnap, read on the photo page)",
+    "alt": "Dental chair with lamp, instruments and a small basin",
+    "changes": "light grade, WebP"
+  },
+  {
+    "file": "img/pink-chair.webp",
+    "author": "Mali Maeder",
+    "page": "https://stocksnap.io/photo/clinic-doctor-6C4YTOELUE",
+    "licence": "CC0 (StockSnap, read on the photo page)",
+    "alt": "A pink examination chair on a wooden floor, white cupboards behind it",
+    "changes": "light grade, WebP"
+  },
+  {
+    "file": "img/guava.webp",
+    "author": "Tawhid Sadman",
+    "page": "https://wordpress.org/photos/photo/5546939691/",
+    "licence": "CC0 1.0 (WordPress Photo Directory, read on the photo page)",
+    "alt": "Slices of green guava with chilli in a yellow bowl",
+    "changes": "cropped, light grade, WebP"
+  },
+  {
+    "file": "img/entrance.webp",
+    "author": "venu01",
+    "page": "https://wordpress.org/photos/photo/1086b06bc8/",
+    "licence": "CC0 1.0 (WordPress Photo Directory, read on the photo page)",
+    "alt": "Three potted plants on an iron stand beside a blue wall and a glass door",
+    "changes": "cropped, light grade, WebP"
+  },
+  {
+    "file": "img/icon.svg and every drawing in index.html",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own work",
+    "alt": "",
+    "changes": ""
+  }
+]

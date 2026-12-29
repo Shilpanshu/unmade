@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your website first</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Tillana:wght@800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="offer.css">
+<meta name="description" content="We make your website first. You look at it on your phone. You pay only if you like it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNMADE">
+<meta property="og:title" content="Your shop has a board. Now give it a website.">
+<meta property="og:description" content="We make your website first. You look at it on your phone. You pay only if you like it.">
+<meta property="og:url" content="https://shilpanshu.github.io/unmade/">
+<meta property="og:image" content="https://shilpanshu.github.io/unmade/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="top">
+  <b>UNMADE</b>
+  <button type="button" id="lang" lang="hi">हिंदी</button>
+</header>
+
+<main id="page">
+
+<section class="wall first">
+  <div class="hold">
+    <p class="gone" id="gone" role="status" hidden></p>
+    <h1 data-t="h1">Your shop has a board.
+Now give it a website.</h1>
+    <div class="board" id="board" data-trade="none">
+      <p class="name" id="name" aria-live="off"><span>Your Shop</span></p>
+      <p class="under" id="under">Type your name below</p>
+    </div>
+    <div class="play">
+      <input id="shop" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Type the name of your shop" placeholder="Type the name of your shop">
+      <div class="trades" id="trades" role="group" aria-label="What do you do?"></div>
+      <p class="does" id="does" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="dado offer">
+  <div class="hold">
+    <p class="lead" data-t="lead">We make your website first. You look at it on your phone. You pay only if you like it.</p>
+    <div>
+      <p class="price" data-t="price">₹12,999 once. The first year is included, after that ₹2,499 a year.</p>
+      <a class="go" href="#examples" id="go" data-t="go">See finished examples</a>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="examples">
+  <div class="hold">
+    <h2 data-t="exh">Finished examples</h2>
+    <p class="say" data-t="exp">The places are invented, the websites work. Try to book, to order, to choose a class.</p>
+  </div>
+  <div class="row" id="row">
+    <a class="cal" href="#clinic">
+      <svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg>
+      <span class="tin"></span>
+      <img src="shots/clinic.webp" width="780" height="1360" alt="First screen of the example website for a dental clinic" loading="lazy">
+      <b data-t="c1">Dental clinic</b>
+      <span data-t="c1p">Pick the problem, the day and the time.</span>
+    </a>
+    <a class="cal" href="#cakes">
+      <svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg>
+      <span class="tin"></span>
+      <img src="shots/cakes.webp" width="780" height="1360" alt="First screen of the example website for a home bakery" loading="lazy">
+      <b data-t="c2">Home bakery</b>
+      <span data-t="c2p">Build a cake and see its price at once.</span>
+    </a>
+    <a class="cal" href="#gym">
+      <svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg>
+      <span class="tin"></span>
+      <img src="shots/gym.webp" width="780" height="1360" alt="First screen of the example website for a gym" loading="lazy">
+      <b data-t="c3">Gym</b>
+      <span data-t="c3p">See the week and book a free trial.</span>
+    </a>
+    <a class="cal" href="#tailor">
+      <svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg>
+      <span class="tin"></span>
+      <img src="shots/tailor.webp" width="780" height="1360" alt="First screen of the example website for a tailor" loading="lazy">
+      <b data-t="c5">Tailor</b>
+      <span data-t="c5p">Choose what you want sewn and when you need it.</span>
+    </a>
+  </div>
+</section>
+
+<section class="dado" id="how">
+  <div class="hold">
+    <h2 data-t="howh">How it goes</h2>
+    <dl class="days">
+      <div><dt data-t="d1">Today</dt><dd data-t="d1p">Send your Google or Instagram link to the person who sent you this page.</dd></div>
+      <div><dt data-t="d2">Within 3 days</dt><dd data-t="d2p">You get a link to your finished website. Show it at home, to your staff, to a customer.</dd></div>
+      <div><dt data-t="d3">Then you decide</dt><dd data-t="d3p">Take your time. Nobody will call you every day.</dd></div>
+    </dl>
+    <div class="two">
+      <div class="yes"><p data-t="yes">You like it</p><strong>₹12,999</strong><p data-t="yesp">You pay by UPI. It goes online under your own address, like yourshop.in.</p></div>
+      <div class="no"><p data-t="no">You do not</p><strong>₹0</strong><p data-t="nop">You pay nothing, and we delete it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="rates">
+  <div class="hold two-col">
+    <div class="rate">
+      <h2 data-t="rateh">Rate list</h2>
+      <ul>
+        <li><span data-t="r1">Website in English and Hindi</span><i data-t="inc">included</i></li>
+        <li><span data-t="r2">Bookings or orders to your WhatsApp</span><i data-t="inc">included</i></li>
+        <li><span data-t="r3">Your photos, prices and hours</span><i data-t="inc">included</i></li>
+        <li><span data-t="r4">Your own .in address, first year</span><i data-t="inc">included</i></li>
+        <li><span data-t="r5">Keeping it online, first year</span><i data-t="inc">included</i></li>
+        <li><span data-t="r6">Small changes, first year</span><i data-t="inc">included</i></li>
+        <li class="sum"><span data-t="r7">Total, once</span><i>₹12,999</i></li>
+      </ul>
+      <p data-t="ratep">From the second year ₹2,499 a year: address, keeping it online, small changes. No monthly bill.</p>
+    </div>
+    <div class="asks">
+      <h2 data-t="qh">What people ask</h2>
+      <details><summary data-t="q0">Who are you?</summary><p data-t="a0">UNMADE, a small studio from Bengaluru. We are three friends who make websites. One of us wrote to you, or to the friend who sent you this page. Ask us anything.</p></details>
+      <details><summary data-t="q1">I have Instagram. Why a website?</summary><p data-t="a1">Keep Instagram. But somebody who searches wants your hours, your prices and the way to you, now. That is what your website shows first.</p></details>
+      <details><summary data-t="q2">What do you need from me?</summary><p data-t="a2">Only the link. If you like the website, send your price list and the photos you want on it. A photo of the paper list is enough.</p></details>
+      <details><summary data-t="q3">How do I change a price later?</summary><p data-t="a3">Send a WhatsApp message. We change it within two days.</p></details>
+      <details><summary data-t="q4">Who owns it?</summary><p data-t="a4">You do. The address is in your name, and you can have all the files at any time.</p></details>
+      <details><summary data-t="q5">Who sees it before I pay?</summary><p data-t="a5">Only people who have the link. We do not put it on Google before you say yes.</p></details>
+      <details><summary data-t="q6">Do you work with AI?</summary><p data-t="a6">Yes. That is why it takes three days and not three weeks. One of us checks every page before you see it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="dado" id="send">
+  <div class="hold">
+    <h2 data-t="sendh">Send your link</h2>
+    <label for="link" data-t="linkl">Your Google or Instagram link</label>
+    <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="instagram.com/yourshop">
+    <div class="msg"><p id="msg"></p></div>
+    <button type="button" class="go" id="copy" data-t="copy">Copy the message</button>
+    <p class="after" id="after" role="status" data-t="after">Then paste it in the chat with the person who sent you this page.</p>
+    <p class="know" data-t="know">You have no shop, but you know somebody who does? Send them this page.</p>
+    <p class="know wed"><span data-t="wed">Somebody gets married before April?</span> <a href="#wedding" data-t="wedl">Look at this invitation</a></p>
+    <p class="foot" data-t="foot">UNMADE is a small studio of three friends from Bengaluru. New Year price until 31 January 2027.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="open" id="open" hidden>
+  <div class="bar"><button type="button" id="back"><span aria-hidden="true">‹</span> <span data-t="back">Back</span></button><b id="which"></b><button type="button" id="next"><span data-t="next">Next</span> <span aria-hidden="true">›</span></button></div>
+  <iframe id="frame" title=""></iframe>
+</div>
+
+<script src="offer.js"></script>
+</body>
+</html>

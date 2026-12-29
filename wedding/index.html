@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding invitation: pull the thread</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8f0f26">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500&family=Eczar:wght@600;700&family=Laila:wght@500;600&family=Poppins:wght@300&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' wait')</script>
+<meta name="description" content="An invitation tied in bandhani cloth. Type two names and see them tied.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNMADE">
+<meta property="og:title" content="You are invited to a wedding. Pull the thread.">
+<meta property="og:description" content="An invitation tied in bandhani cloth. Type two names and see them tied.">
+<meta property="og:url" content="https://shilpanshu.github.io/unmade/wedding/">
+<meta property="og:image" content="https://shilpanshu.github.io/unmade/wedding/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="page">
+
+<button type="button" id="lang" lang="hi">हिंदी में</button>
+
+<div class="pull" id="pull"><i class="yarn"></i><button type="button" class="tag" id="tag"><small data-t="tag1">You are invited to a wedding</small><b data-t="tag2">Pull the thread</b><small data-t="tag3">26 Feb to 1 March, Udaipur</small></button></div>
+
+<main>
+<section class="red hero" id="top">
+  <div class="slot" id="s-names"></div>
+  <div class="text" id="herotext">
+    <h1 id="h1">Meera and Arjun are getting married</h1>
+    <p class="when" data-t="when">26 Feb to 1 March 2027, Udaipur</p>
+    <p class="status" id="status"></p>
+    <form class="try" id="try" autocomplete="off">
+      <p data-t="try">Try two other names</p>
+      <div><input id="n1" type="text" maxlength="24" spellcheck="false" autocapitalize="words" enterkeyhint="next" aria-label="First name"><span data-t="and" aria-hidden="true">and</span><input id="n2" type="text" maxlength="24" spellcheck="false" autocapitalize="words" enterkeyhint="done" aria-label="Second name"></div>
+      <button type="button" id="back" hidden data-t="back">Back to Meera and Arjun</button>
+    </form>
+  </div>
+</section>
+
+<section class="wine" id="plan">
+  <div class="slot" id="s-days"><p id="unit"></p></div>
+  <div class="text">
+    <p class="lead" data-t="invite">Together with our families we invite you. Come early, eat well, stay till the end.</p>
+    <p class="parents" data-t="parents">Your parents’ names stand here.</p>
+    <ol class="days" id="days"></ol>
+  </div>
+</section>
+
+<section class="haldi fn" id="haldi">
+  <div class="slot" id="s-haldi"></div>
+  <div class="text" data-fn="haldi"></div>
+</section>
+<section class="mehndi fn" id="mehndi">
+  <div class="slot" id="s-mehndi"></div>
+  <div class="text" data-fn="mehndi"></div>
+</section>
+<section class="sangeet fn" id="sangeet">
+  <div class="slot" id="s-sangeet"></div>
+  <div class="text" data-fn="sangeet"></div>
+</section>
+<section class="vows fn" id="wedding">
+  <div class="slot" id="s-wedding"></div>
+  <div class="text" data-fn="wedding"></div>
+</section>
+<section class="night fn" id="reception">
+  <div class="slot" id="s-reception"></div>
+  <div class="text" data-fn="reception"></div>
+</section>
+
+<section class="plum" id="answer">
+  <form class="text" id="form" autocomplete="off">
+    <div class="f1">
+      <h2 data-t="ansH">Will you come?</h2>
+      <fieldset><legend data-t="ansWhere">Tick where you will be</legend><div class="ticks" id="ticks"></div></fieldset>
+    </div>
+    <div class="f2" id="more">
+      <fieldset class="count"><legend data-t="ansHow">How many of you?</legend><div><button type="button" id="less" aria-label="One less">−</button><output id="num" aria-live="polite">2</output><button type="button" id="plus" aria-label="One more">+</button></div></fieldset>
+      <div class="slot" id="s-people"></div>
+    </div>
+    <div class="f3">
+      <fieldset id="eat"><legend data-t="ansFood">What do you eat?</legend><div class="food" id="food"></div></fieldset>
+      <label class="you"><span data-t="ansName">Your name</span><input id="me" type="text" maxlength="40" spellcheck="false" autocapitalize="words"></label>
+    </div>
+    <div class="f4">
+      <div class="note" id="msgbox"><p class="cap" data-t="msgH">Your message to the family</p><p class="msg" id="msg" aria-live="polite"></p></div>
+      <div class="acts"><button type="button" class="go" id="send" data-t="send">Send on WhatsApp</button><button type="button" class="alt" id="copy" data-t="copy">Copy the message</button></div>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<section class="plum qa" id="questions">
+  <div class="text">
+    <h2 data-t="qaH">Good to know</h2>
+    <dl id="qa"></dl>
+  </div>
+</section>
+</main>
+
+<footer class="cotton" id="offer">
+  <div class="text deal">
+    <div>
+      <h2 data-t="ofH">Your own invitation</h2>
+      <p class="lead" data-t="of1">Send two names, the days and the places to the person who sent you this page. Within two days you see your finished invitation on your phone.</p>
+      <dl class="price"><div><dt data-t="ofYes">You like it</dt><dd><b>₹4,999</b> <span data-t="ofOnce">once</span></dd></div><div><dt data-t="ofNo">You do not</dt><dd><b>₹0</b></dd></div></dl>
+    </div>
+    <div>
+      <h3 data-t="ofInc">What you get</h3>
+      <ul id="incl"></ul>
+      <p data-t="ofWish">The text, the order of the functions and the signs follow the wishes of your family.</p>
+    </div>
+  </div>
+  <div class="slot" id="s-offer"></div>
+  <form class="text ask" id="ask" autocomplete="off">
+    <h3 data-t="askH">Start with two names</h3>
+    <div class="pair"><label><span data-t="ask1">First name</span><input id="o1" type="text" maxlength="24" spellcheck="false" autocapitalize="words"></label><label><span data-t="ask2">Second name</span><input id="o2" type="text" maxlength="24" spellcheck="false" autocapitalize="words"></label></div>
+    <label><span data-t="ask3">First day of the wedding</span><input id="od" type="date"></label>
+    <div class="note"><p class="cap" data-t="ofMsg">Send this to the person who sent you the page</p><p class="msg" id="omsg" aria-live="polite"></p></div>
+    <div class="acts"><button type="button" class="go" id="ocopy" data-t="copy">Copy the message</button></div>
+    <p class="said" id="osaid" role="status"></p>
+  </form>
+  <p class="text honest" data-t="honest">Example by UNMADE. The couple, the places and the days are invented.</p>
+</footer>
+
+<canvas id="cloth" aria-hidden="true"></canvas>
+</div>
+<script src="cloth.js"></script>
+<script src="page.js"></script>
+
+</body>
+</html>

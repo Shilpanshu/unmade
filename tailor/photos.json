@@ -1,0 +1,42 @@
+[
+  {
+    "file": "img/hands.webp",
+    "author": "SHADE (Nappy)",
+    "page": "https://nappy.co/photo/sewing-maching%2BVWiqEbUSfXul0WtIh-bId",
+    "licence": "CC0 1.0 (stated for all photos on https://nappy.co/license)",
+    "alt": "Two hands guide a strip of patterned cloth under the needle of a black sewing machine",
+    "changes": "cropped so that the maker's name on the machine is out of the picture, slightly less colour, slightly cooler"
+  },
+  {
+    "file": "img/thread.webp",
+    "author": "Hardik Gohil (WordPress Photo Directory)",
+    "page": "https://wordpress.org/photos/photo/560651d668/",
+    "licence": "CC0 1.0",
+    "alt": "Many wooden reels with thread in red, yellow, blue, green and white",
+    "changes": "cropped, scaled, slightly less colour, slightly cooler"
+  },
+  {
+    "file": "img/folded.webp",
+    "author": "Rashed Hossain (WordPress Photo Directory)",
+    "page": "https://wordpress.org/photos/photo/2526b228c9/",
+    "licence": "CC0 1.0",
+    "alt": "Folded cloth in checks and plain colours, stacked in rows",
+    "changes": "cropped, scaled, slightly less colour, slightly cooler"
+  },
+  {
+    "file": "img/lining.webp",
+    "also": "blouse, padded, suit, lehenga, shirt, pant, kurta (.webp); chalk.webp holds all eight as chalk lines side by side, cloth.webp all eight cloths one above the other",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "eight garments, drawn as cloth and as chalk lines"
+  },
+  {
+    "file": "img/suiting.webp",
+    "also": "img/chikan.webp, img/grain.webp",
+    "author": "UNMADE",
+    "page": "",
+    "licence": "own drawing, calculated in code for this site",
+    "alt": "dark suiting, powder blue cloth with white embroidery, chalk grain"
+  }
+]

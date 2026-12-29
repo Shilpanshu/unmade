@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jamun Oven Cakes</title>
+<meta name="description" content="Home bakery in Indore. Cakes from half a kilo, egg or eggless, with your words on them. Ready in two days.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8f0d3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='18' rx='9' ry='12' fill='%233d0a2c'/%3E%3Cellipse cx='12.5' cy='13' rx='2' ry='4' fill='%23ffb3cd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Mukta:wght@400;600;700&family=Rozha+One&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Jamun Oven",
+  "description": "Home bakery in Indore. Cakes to order from half a kilo, egg or eggless. Example website, the place is invented.",
+  "image": "img/redvelvet.webp",
+  "telephone": "98xxx xxx10",
+  "priceRange": "₹450 to ₹2,850",
+  "currenciesAccepted": "INR",
+  "paymentAccepted": "UPI, cash",
+  "address": { "@type": "PostalAddress", "streetAddress": "14 Neem Tank Lane", "addressLocality": "Indore", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00" }
+  ]
+}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNMADE">
+<meta property="og:title" content="Jamun Oven, an example website">
+<meta property="og:description" content="Build a cake, see the price at once. An invented bakery, a website that works.">
+<meta property="og:url" content="https://shilpanshu.github.io/unmade/cakes/">
+<meta property="og:image" content="https://shilpanshu.github.io/unmade/cakes/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#order" data-t="skip">Go to the cake order</a>
+
+<header class="hero" id="top">
+  <div class="glaze">
+    <div class="bar">
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12C19 6 23 3 29 3c0 5-3 9-9 9Z" fill="#b9cf6a"/><ellipse cx="13" cy="24" rx="8" ry="11" fill="#2c0720"/><ellipse cx="26" cy="26" rx="8.5" ry="11.5" fill="#4a0d38"/><ellipse cx="22.5" cy="20.5" rx="1.8" ry="3.8" fill="#ffb3cd"/><ellipse cx="9.8" cy="19" rx="1.5" ry="3.4" fill="#ffb3cd"/></svg>
+        <span data-t="name">Jamun Oven</span>
+      </a>
+      <button class="lang" type="button" id="lang" lang="hi">हिन्दी</button>
+    </div>
+    <nav aria-label="Parts of this page" data-t-label="navLabel">
+      <a href="#order" data-t="navOrder">Order</a>
+      <a href="#cakes" data-t="navCakes">Cakes</a>
+      <a href="#prices" data-t="navPrices">Prices</a>
+      <a href="#visit" data-t="navVisit">Hours</a>
+      <a href="#questions" data-t="navQuestions">Questions</a>
+    </nav>
+    <div class="say">
+      <h1 data-t="h1">What should your cake say?</h1>
+      <div class="say-side">
+        <p class="what" data-t="what">Home bakery in Indore. Cakes from half a kilo, egg or eggless, ready in two days.</p>
+        <p class="status"><i class="lamp" aria-hidden="true"></i><span class="js-status"></span></p>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hero-cake">
+      <img src="img/hero-cake.webp" width="1210" height="1100" fetchpriority="high" alt="Round red velvet cake with a smooth white top and a sugar flower" data-t-alt="altHero">
+      <svg class="hero-words" id="hero-words" viewBox="0 0 1210 1100" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <a class="go" href="#order"><span data-t="go">Build your cake</span> <small data-t="goFrom">from ₹450</small></a>
+</header>
+
+<main>
+<section class="order" id="order" aria-labelledby="order-h">
+  <div class="build">
+  <div class="preview">
+    <div class="cake" id="cake" role="img"></div>
+    <div class="tally" aria-live="polite">
+      <p class="t-name" id="t-name"></p>
+      <p class="t-size" id="t-size"></p>
+      <p class="t-price" id="t-price"></p>
+      <p class="t-egg" id="t-egg"></p>
+    </div>
+  </div>
+
+  <form class="steps" id="form" autocomplete="off" novalidate>
+    <h2 id="order-h" data-t="orderH">Build your cake</h2>
+
+    <fieldset>
+      <legend data-t="qFlavour">Which flavour?</legend>
+      <div class="flavours" id="f-flavour"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="qSize">How big?</legend>
+      <div class="sizes" id="f-size"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="qEgg">Egg or eggless?</legend>
+      <div class="two" id="f-egg"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="words" data-t="qWords">What should it say?</label></legend>
+      <input id="words" type="text" maxlength="120" enterkeyhint="done" aria-describedby="words-note" placeholder="Happy Birthday Asha" data-t-ph="wordsPh">
+      <p class="note" id="words-note" aria-live="polite"></p>
+      <div class="quick" id="quick"></div>
+    </fieldset>
+
+    <fieldset id="day-set">
+      <legend data-t="qDay">For which day?</legend>
+      <p class="note" data-t="dayNote">I need two days to bake. The kitchen is closed on Mondays.</p>
+      <div class="cal" id="cal"></div>
+      <p class="day-said" id="day-said" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="qHow">Pick up or delivery?</legend>
+      <div class="how" id="f-how"></div>
+      <div id="place-box" hidden>
+        <label class="lab" for="place" data-t="placeLab">Area or landmark for delivery</label>
+        <input id="place" type="text" maxlength="60" placeholder="Near the park gate" data-t-ph="placePh">
+      </div>
+      <p class="lab" id="slot-lab" data-t="slotLab">Around what time?</p>
+      <div class="slots" id="f-slot" role="radiogroup" aria-labelledby="slot-lab"></div>
+      <p class="note" id="slot-note" aria-live="polite" hidden></p>
+    </fieldset>
+  </form>
+  </div>
+
+  <div class="done" id="done">
+    <h3 id="done-h"></h3>
+    <pre class="msg" id="msg" tabindex="0"></pre>
+    <dl class="sum" id="sum"></dl>
+    <div class="done-go">
+      <button type="button" class="big" id="send" data-t="send">Send on WhatsApp</button>
+      <button type="button" class="plain" id="copy" data-t="copy">Copy message</button>
+    </div>
+    <p class="note" data-t="doneNote">The order is confirmed when I reply. You pay half by UPI then, and the rest when you get the cake.</p>
+  </div>
+</section>
+
+<section class="cakes" id="cakes" aria-labelledby="cakes-h">
+  <h2 id="cakes-h" data-t="cakesH">Eight cakes to choose from</h2>
+  <div class="counter" id="counter"></div>
+</section>
+
+<section class="prices" id="prices" aria-labelledby="prices-h">
+  <div class="wrap">
+    <h2 id="prices-h" data-t="pricesH">What it costs</h2>
+    <p class="lead" data-t="pricesP">These are the prices with egg. Words on the cake, candles and the box are included.</p>
+    <table id="table"></table>
+    <ul class="extras">
+      <li><span data-t="exEgg">Eggless, for each half kilo</span><b>+ ₹40</b></li>
+      <li><span data-t="exPick">Pick up from my gate</span><b data-t="free">free</b></li>
+      <li><span data-t="exNear">Delivery up to 3 km</span><b>₹60</b></li>
+      <li><span data-t="exFar">Delivery 3 to 7 km</span><b>₹120</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="allergy" id="allergy" aria-labelledby="allergy-h">
+  <div class="wrap">
+    <h2 id="allergy-h" data-t="allergyH">Please read this if someone has an allergy</h2>
+    <p class="lead" data-t="allergyP">There is one kitchen and one oven. Everything in this list is used here every week, so <b>no cake is free of traces.</b> For a serious allergy, please do not order from me.</p>
+    <dl class="contains" id="contains"></dl>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="when">
+      <h2 id="visit-h" data-t="visitH">When and where</h2>
+      <p class="status big-status"><i class="lamp" aria-hidden="true"></i><span class="js-status"></span></p>
+      <table class="hours" id="hours"></table>
+    </div>
+    <div class="where">
+      <svg class="map" viewBox="0 0 420 300" role="img" aria-label="Drawn way from the main road to the gate" data-t-label="mapLabel">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 262H400" stroke="#fff" stroke-width="30"/>
+          <path d="M144 262V96q0-18 18-18h180" stroke="#fff" stroke-width="22"/>
+          <path d="M268 262v-70" stroke="#fff" stroke-width="16" opacity=".6"/>
+          <path d="M40 262H144V96q0-18 18-18h118" stroke="#c4154f" stroke-width="5" stroke-dasharray="1 12"/>
+        </g>
+        <g><rect x="40" y="118" width="46" height="34" rx="6" fill="#3d0a2c"/><path d="M46 152v28M80 152v28M46 166h34" stroke="#3d0a2c" stroke-width="5"/></g>
+        <g><circle cx="200" cy="128" r="24" fill="#5d7a22"/><circle cx="222" cy="140" r="18" fill="#6f9029"/><path d="M208 150v26" stroke="#3d0a2c" stroke-width="6"/></g>
+        <g transform="translate(290 78)"><ellipse cx="0" cy="6" rx="30" ry="8" fill="#3d0a2c"/><path d="M-24-18v20a24 8 0 0 0 48 0v-20Z" fill="#c4154f"/><ellipse cy="-18" rx="24" ry="8" fill="#ffd3e0"/><path d="M0-22v-16" stroke="#3d0a2c" stroke-width="4"/><path d="M0-52q8 9 0 14q-8-5 0-14Z" fill="#ffae1a"/></g>
+        <g class="map-t">
+          <text x="386" y="268" text-anchor="end" data-t="mapRoad">Main road</text>
+          <text x="4" y="208" data-t="mapTank">Water tank</text>
+          <text x="248" y="148" data-t="mapNeem">Neem tree</text>
+          <text x="330" y="60" class="map-b" data-t="mapHere">No. 14</text>
+        </g>
+      </svg>
+      <address data-t="address">Jamun Oven, 14 Neem Tank Lane, Indore</address>
+      <p data-t="wayText">From the main road, turn in at the water tank. After the neem tree the lane bends to the right. The red gate at the end is mine. Two-wheelers can stop at the gate, cars are easier on the main road.</p>
+      <p class="phone"><span data-t="phoneLab">Phone and WhatsApp</span> <b>98xxx xxx10</b></p>
+      <div class="ways">
+        <button type="button" data-demo="call" data-t="call">Call</button>
+        <button type="button" data-demo="wa" data-t="wa">WhatsApp</button>
+        <button type="button" data-demo="map" data-t="map">Directions</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="questions-h">
+  <div class="wrap">
+    <h2 id="questions-h" data-t="questionsH">Before you order</h2>
+    <div class="qa">
+      <details open><summary data-t="q1">I need a cake tomorrow. Can you do it?</summary><p data-t="a1">Usually not. I bake alone and take a few orders a day, so I need two days. Call me anyway: if an order was cancelled, there may be room.</p></details>
+      <details><summary data-t="q2">Can you copy a cake from a photo?</summary><p data-t="a2">Send me the photo on WhatsApp. Simple piping, flowers and colours, yes. I do not make sugar figures or photo prints.</p></details>
+      <details><summary data-t="q3">Is eggless really without egg?</summary><p data-t="a3">Yes. Eggless cakes are made with curd in their own bowls and tins, and baked before the egg cakes. But it is the same kitchen and the same oven.</p></details>
+      <details><summary data-t="q4">How long does the cake keep?</summary><p data-t="a4">Two days in the fridge, in its box. Take it out half an hour before you cut it. On the way home, keep it flat on the car floor, not on a lap.</p></details>
+      <details><summary data-t="q5">What if I have to cancel?</summary><p data-t="a5">Up to the evening two days before, you get everything back. After that the cream and fruit are bought, so the half you paid stays.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="f-name" data-t="name">Jamun Oven</p>
+  <p data-t="fssai">Food registration (FSSAI) number: 2xxxxxxxxxxx10</p>
+  <p data-t="honest">Example by UNMADE. The place, prices and people are invented.</p>
+</footer>
+
+<div class="dock" role="group" aria-label="Contact" data-t-label="dockLabel">
+  <button type="button" data-demo="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9.5 3l2 5-2.2 1.6a12 12 0 0 0 5.1 5.1L16 12.5l5 2-.5 3c-.2 1.6-1.5 2.5-3 2.5C10 19.5 4.5 14 4 6.5c0-1.5 1-2.8 2.5-3Z"/></svg><span data-t="call">Call</span></button>
+  <button type="button" data-demo="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/></svg><span data-t="wa">WhatsApp</span></button>
+  <button type="button" data-demo="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 4.8a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg><span data-t="map">Directions</span></button>
+</div>
+
+<dialog id="demo" aria-labelledby="demo-h">
+  <h2 id="demo-h"></h2>
+  <p id="demo-p"></p>
+  <pre class="msg" id="demo-msg" tabindex="0"></pre>
+  <div class="done-go">
+    <button type="button" class="big" id="demo-copy" data-t="copy">Copy message</button>
+    <button type="button" class="plain" id="demo-close" data-t="close">Close</button>
+  </div>
+</dialog>
+
+<script src="page.js"></script>
+</body>
+</html>
