@@ -10,19 +10,21 @@ button, input { font: inherit; color: inherit }
 button { cursor: pointer }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px }
 
-/* dyes */
+/* dyes. page.js writes into every part the dye of the part above it (--from), so the seams fit in any order.
+   .twice is the same dye after a second bath: for the second of two neighbours that share one */
 section, footer { --mark: #ffc93c; --line: rgba(255, 243, 220, .5); position: relative; background: linear-gradient(var(--veil, transparent), var(--veil, transparent)), var(--dye) var(--crinkle) 0 0 / 320px 320px; color: var(--ink, #fff3dc) }
-.red { --dye: #9c1029 }
-.wine { --dye: #650a22; --from: #9c1029 }
-.haldi { --dye: #f2ac14; --ink: #45070f; --mark: #8f0f26; --line: rgba(69, 7, 15, .55); --from: #650a22 }
-.mehndi { --dye: #0d4a35; --mark: #ff9a3c; --from: #f2ac14 }
-.sangeet { --dye: #a90f5b; --from: #0d4a35 }
-.vows { --dye: #a81220; --from: #a90f5b }
-.night { --dye: #15204d; --mark: #a9ccff; --from: #a81220 }
-.plum { --dye: #47195a; --from: #15204d }
-.qa::before { display: none }
-.cotton { --dye: #f3efe6; --veil: rgba(243, 239, 230, .5); --ink: #33121c; --mark: #a81226; --line: rgba(51, 18, 28, .45); --from: #47195a }
+.d-cloth { --dye: #9c1029 }
+.d-yellow { --dye: #f2ac14; --ink: #45070f; --mark: #8f0f26; --line: rgba(69, 7, 15, .55) } .d-yellow.twice { --dye: #e0950c }
+.d-orange { --dye: #b84a07 } .d-orange.twice { --dye: #913605 }
+.d-red { --dye: #a81220 } .d-red.twice { --dye: #7f0c1b }
+.d-maroon { --dye: #650a22 } .d-maroon.twice { --dye: #83142f }
+.d-pink { --dye: #a90f5b } .d-pink.twice { --dye: #830a49 }
+.d-purple { --dye: #47195a } .d-purple.twice { --dye: #632a7a }
+.d-blue { --dye: #15204d; --mark: #a9ccff } .d-blue.twice { --dye: #24346f }
+.d-green { --dye: #0d4a35; --mark: #ff9a3c } .d-green.twice { --dye: #176248 }
+.d-cotton { --dye: #f3efe6; --veil: rgba(243, 239, 230, .5); --ink: #33121c; --mark: #a81226; --line: rgba(51, 18, 28, .45) }
 section::before, footer::before { content: ""; position: absolute; inset: -1px 0 auto; height: 150px; background: var(--from, transparent) var(--crinkle) 160px 90px / 320px 320px; -webkit-mask: var(--bleed) 0 0 / 720px 150px repeat-x; mask: var(--bleed) 0 0 / 720px 150px repeat-x; pointer-events: none }
+.joined::before { display: none }
 
 #cloth { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2 }
 .gathered { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; transition: opacity .25s }
@@ -39,6 +41,9 @@ h1:focus { outline: 0 }
 .js .hero .text, .hero .text { text-align: center; padding-top: 14px }
 h1 { font-size: 30px; line-height: 1.15; text-wrap: balance }
 .when { margin-top: 6px; font-size: 20px }
+/* the first words of the family's own card, above the names */
+.opening { position: absolute; z-index: 2; top: 22px; left: 20px; right: 128px; font-size: 18px; line-height: 1.35; font-weight: 600; text-align: left }
+.js .opening { opacity: 0 } .js.open .opening { opacity: 1; transition: opacity .7s .75s }
 .status { text-wrap: balance; margin-top: 6px; font-size: 23px; line-height: 1.3; color: #ffd566 }
 .try { margin: 16px auto 0; padding: 12px 0 0; max-width: 420px; border-top: 2px dashed rgba(255, 243, 220, .45) }
 .try div { display: flex; align-items: center; gap: 10px; margin-top: 8px }
@@ -46,10 +51,18 @@ input[type=text], input[type=date] { width: 100%; min-width: 0; height: 52px; pa
 .try input { padding: 0 6px; text-align: center; background: #fff3dc; color: #45070f; border-color: #fff3dc }
 .try input::placeholder { color: #8d5a58 }
 .try > button { min-height: 44px; margin-top: 6px; padding: 0 10px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px }
+/* a finished invitation: no fields for other names, and the next cloth shows at the lower edge, so that everybody scrolls on */
+.real .hero { min-height: calc(100vh - 96px); min-height: calc(100svh - 96px); padding-bottom: 30px }
+.real .lead, .real dd { white-space: pre-line }
+.real #answer { padding-top: 140px } /* any dye can lie above it: the first words stand below the ink edge */
+.named .tag b + small { visibility: hidden }
+.loading { min-height: 400vh }
+.status.small { max-width: 520px; margin-left: auto; margin-right: auto; font: 500 18px/1.45 Laila, "Noto Serif Devanagari", Georgia, serif }
+#again { min-height: 52px; margin-top: 18px; padding: 6px 26px; border-radius: 3px; font-weight: 600; font-size: 20px }
 .typing #h1, .typing .when, .typing .status, .typing .try p { display: none }
 .typing .try { margin-top: 0; padding-top: 0; border-top: 0 }
 #lang { position: absolute; z-index: 5; right: 14px; top: 14px; min-height: 46px; padding: 0 16px; border: 0; border-radius: 3px; background: #fff3dc; color: #650a22; font-size: 18px; font-weight: 600; box-shadow: 0 2px 0 rgba(30, 0, 8, .45) }
-#lang:focus-visible, .tag:focus-visible { outline-color: #ffc93c }
+#lang:focus-visible, .tag:focus-visible { outline: 3px solid #a81226; outline-offset: -8px }
 
 /* the thread */
 .pull { display: none }
@@ -60,8 +73,8 @@ input[type=text], input[type=date] { width: 100%; min-width: 0; height: 52px; pa
 .tag::before { content: ""; position: absolute; left: 50%; top: 9px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #650a22 }
 .tag small { display: block; font-size: 17px; line-height: 1.2 }
 .tag b { display: block; font-size: 33px; line-height: 1.3 }
-.held .pull { animation: none; transform: rotate(var(--turn, 0deg)) }
-.let .pull { animation: none; transition: transform .6s cubic-bezier(.45, 0, .9, .7); transform: translateY(110vh) rotate(9deg) }
+.js.held:not(.open) .pull { animation: none; transform: rotate(var(--turn, 0deg)) }
+.js.let:not(.open) .pull { animation: none; transition: transform .6s cubic-bezier(.45, 0, .9, .7); transform: translateY(110vh) rotate(9deg) }
 @keyframes swing { 0%, 100% { transform: rotate(-2.6deg) } 50% { transform: rotate(2.6deg) } }
 .wait #herotext { visibility: hidden }
 .js #herotext { opacity: 0 }
@@ -70,6 +83,7 @@ input[type=text], input[type=date] { width: 100%; min-width: 0; height: 52px; pa
 /* the plan */
 .lead { font-size: 23px; line-height: 1.45 }
 .parents { margin-top: 14px; padding: 10px 14px; border: 2px dashed var(--line) }
+.host { margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 1.4 } .host:first-child { margin-top: 20px }
 .days { list-style: none; padding: 0; margin-top: 28px }
 .days a { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; padding: 13px 0; color: inherit; text-decoration: none; border-top: 2px dotted var(--line) }
 .days li:last-child a { border-bottom: 2px dotted var(--line) }
@@ -78,18 +92,21 @@ input[type=text], input[type=date] { width: 100%; min-width: 0; height: 52px; pa
 
 .days a { grid-template-columns: auto 1fr auto } .days b { grid-column: 1 / 3 } .days span { text-align: right }
 .days .d { grid-column: 1; text-align: left } .days .w { grid-column: 2 / 4 }
+@media (max-width: 599px) { .days .far { grid-column: 1 / -1; text-align: left } } /* a long name of a hall gets a line of its own */
 .days .on b, .days .on span { color: #ffd566 } .days .on b + span { font-weight: 600 }
 #unit { position: absolute; left: 50%; top: 78%; width: 210px; transform: translate(-50%, -50%); text-align: center; font: 700 23px/1.15 Eczar, Laila, serif; color: #ffd566; text-wrap: balance }
 
 /* one function */
-.fn h2 { font-size: 50px; line-height: 1.1 }
+.fn h2 { font-size: 50px; line-height: 1.1 } .fn .long { font-size: 36px; line-height: 1.2 }
+:lang(hi) .fn h2 { line-height: 1.25 } :lang(hi) .time { margin-top: 12px } /* the vowel signs of Hindi hang below the line */
 .time { font-size: 28px; line-height: 1.3; margin-top: 6px }
 .steps { list-style: none; padding: 0; margin-top: 8px }
 .steps li { display: grid; grid-template-columns: 5.2em 1fr; font-size: 21px; padding: 6px 0; border-top: 2px dotted var(--line) }
 .place { margin-top: 12px; font-size: 21px; font-weight: 600 }
 .where { font-size: 19px }
 .wear { margin-top: 14px; padding-left: 16px; border-left: 6px dotted var(--mark) }
-.fn button { min-height: 50px; margin-top: 20px; padding: 6px 20px; border: 2px solid currentColor; border-radius: 3px; background: none; font-weight: 600 }
+.fn .way { min-height: 50px; margin-top: 20px; padding: 6px 20px; border: 2px solid currentColor; border-radius: 3px; background: none; font-weight: 600 }
+a.way { display: inline-flex; align-items: center; color: inherit; text-decoration: none }
 .said { min-height: 1.6em; margin-top: 10px }
 
 /* the answer */
@@ -97,21 +114,21 @@ h2 { font-size: 40px; line-height: 1.15 }
 fieldset { border: 0; padding: 0; min-width: 0 }
 legend, .you span, .ask label span { padding: 0; font-size: 20px; font-weight: 600 }
 #answer fieldset, .you { display: block; margin-top: 26px }
-.ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px }
+.ticks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6.6em, 50% - 5px)), 1fr)); gap: 10px; margin-top: 10px }
 .ticks label, .food label { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 74px; padding: 10px 12px; border: 2px dashed var(--line); border-radius: 3px; line-height: 1.25; cursor: pointer }
 .ticks input, .food input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
 .ticks b { font: 700 22px/1.2 Eczar, Laila, serif; }
 .ticks span { font-size: 17px }
-.ticks label { --line: rgba(255, 243, 220, .5) }
-.ticks label:has(:checked) { background: var(--dye); color: var(--ink, #fff3dc); border-style: solid; border-color: #fff3dc }
+.ticks label { --line: rgba(255, 243, 220, .5); --mark: #ffc93c }
+.ticks .on { background: var(--dye); color: var(--ink, #fff3dc); border-style: solid; border-color: #fff3dc }
 .ticks label::after { content: ""; position: absolute; right: 11px; bottom: 12px; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 5px; transform: rotate(45deg) scale(.86); opacity: .7 }
-.ticks label:has(:checked)::after { opacity: 1; right: 14px; width: 13px; height: 24px; border-width: 0 5px 5px 0; border-radius: 1px; transform: rotate(42deg) }
+.ticks .on::after { opacity: 1; right: 14px; width: 13px; height: 24px; border-width: 0 5px 5px 0; border-radius: 1px; transform: rotate(42deg) }
+.ticks label:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1 } /* an odd number of functions: the last one fills the row */
 .ticks .none { grid-column: 1 / -1; min-height: 52px; --dye: #2b0c38 }
 .ticks label:has(:focus-visible), .food label:has(:focus-visible) { outline: 3px solid var(--mark); outline-offset: 3px }
-.ticks .haldi, .ticks .mehndi, .ticks .night { --mark: #ffc93c }
 .food { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px }
 .food label { flex: 1 1 auto; min-height: 52px; text-align: center }
-.food label:has(:checked) { background: #fff3dc; color: #47195a; border-style: solid; border-color: #fff3dc }
+.food .on { background: #fff3dc; color: #47195a; border-style: solid; border-color: #fff3dc }
 .count > div { display: flex; align-items: center; gap: 8px; margin-top: 10px }
 .count button { width: 60px; height: 56px; border: 2px solid var(--line); border-radius: 3px; background: none; font-size: 30px; line-height: 1 }
 .count button:disabled { opacity: .4; cursor: default }
@@ -121,9 +138,10 @@ output { min-width: 74px; text-align: center; font-size: 42px; line-height: 1 }
 .cap { font-size: 17px; color: #6f3a44 }
 .msg { margin-top: 6px; white-space: pre-line; -webkit-user-select: text; user-select: text }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px }
-.acts button { flex: 1 1 200px; min-height: 56px; padding: 8px 18px; border-radius: 3px; font-weight: 600; font-size: 20px }
+.acts button, .acts a { flex: 1 1 200px; min-height: 56px; padding: 8px 18px; border-radius: 3px; font-weight: 600; font-size: 20px }
 .go { border: 2px solid #ffc93c; background: #ffc93c; color: #33121c }
 .alt { border: 2px solid currentColor; background: none }
+a.go { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; cursor: pointer }
 .acts button:disabled { opacity: .5; cursor: default }
 
 .js #s-people { height: min(76vw, 330px); margin-top: 14px }
@@ -131,9 +149,10 @@ output { min-width: 74px; text-align: center; font-size: 42px; line-height: 1 }
 
 /* questions */
 #answer { padding-bottom: 20px }
-.qa { padding-top: 40px; padding-bottom: 100px }
+.qa { padding-top: 140px; padding-bottom: 100px } .qa.joined { padding-top: 40px }
 .qa dl { margin-top: 16px }
 .qa dt { font: 700 24px/1.3 Eczar, Laila, serif; margin-top: 22px }
+.num { color: inherit; white-space: nowrap; text-underline-offset: 4px }
 
 /* the offer: cotton that nobody has dyed yet */
 .cotton { padding: 130px 0 50px }
@@ -152,17 +171,24 @@ output { min-width: 74px; text-align: center; font-size: 42px; line-height: 1 }
 .cotton .go { background: #a81226; border-color: #a81226; color: #fff }
 .cotton .honest { margin-top: 44px; font-size: 18px }
 
+/* the end of a finished invitation: the undyed edge of the cloth, with one small line on it */
+.end { padding: 156px 0 34px; text-align: center } .end p { font-size: 18px; text-wrap: balance }
+
+/* only the names on red cloth: the picture that a chat shows with the link */
+.picture #lang, .picture .pull, .picture .opening, .picture #herotext, .picture section:not(.hero), .picture footer { display: none }
+.js.picture .hero { min-height: 100vh; padding: 0 } .js.picture .hero .slot { height: 100vh; min-height: 0; max-width: none }
+
 @media (min-width: 900px) {
   body { font-size: 20px }
   .hero { padding-top: 64px }
   .js .hero .slot { height: 52vh; max-width: 1400px; margin: 0 auto }
   h1 { font-size: 38px } .when { font-size: 22px } .status { font-size: 25px }
   .hero .text { max-width: 760px }
-  .wine, .fn { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 60px; padding: 130px max(40px, calc(50vw - 600px)) 110px; min-height: 100vh }
-  .js .wine .slot, .js .fn .slot { height: min(74vh, 600px) } #unit { font-size: 28px; width: 300px; top: 77% }
-  .text { margin: 0; width: 100% } .hero .text, .qa .text { margin: 0 auto }
-  .mehndi .slot, .vows .slot { order: 2 }
-  .fn h2 { font-size: 76px } .time { font-size: 36px } .place { font-size: 24px } h2 { font-size: 52px }
+  .plan, .fn { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 60px; padding: 130px max(40px, calc(50vw - 600px)) 110px; min-height: 100vh }
+  .js .plan .slot, .js .fn .slot { height: min(74vh, 600px) } #unit { font-size: 28px; width: 300px; top: 77% }
+  .text { margin: 0; width: 100% } .hero .text, .qa .text, .end .text { margin: 0 auto }
+  .flip .slot { order: 2 }
+  .fn h2 { font-size: 76px } .fn .long { font-size: 54px } .host { font-size: 23px } .time { font-size: 36px } .place { font-size: 24px } h2 { font-size: 52px }
   #answer { padding: 130px max(40px, calc(50vw - 600px)) 40px }
   #form { max-width: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px } .f1, .f3 { grid-column: 1 } .f2, .f4 { grid-column: 2 } .f1, .f2 { grid-row: 1 } .f3, .f4 { grid-row: 2 } .js #s-people { height: 400px }
   .cotton { display: grid; grid-template-columns: 1fr 1fr; gap: 70px 60px; align-items: center; padding: 170px max(40px, calc(50vw - 600px)) 50px }
@@ -170,5 +196,5 @@ output { min-width: 74px; text-align: center; font-size: 42px; line-height: 1 }
   .qa .text { max-width: 1248px } .qa dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 60px }
 }
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 1000px) { .js .hero .slot { height: 62vh; height: 62svh } h1 { font-size: 38px } .when, .status { font-size: 24px } }
-@media (max-width: 374px) { h1 { font-size: 28px } .fn h2 { font-size: 44px } .ticks b { font-size: 20px } .text { padding: 0 18px } }
+@media (max-width: 374px) { h1 { font-size: 28px } .fn h2 { font-size: 44px } .fn .long { font-size: 32px } .ticks b { font-size: 20px } .text { padding: 0 18px } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } .js .pull { display: none !important } }

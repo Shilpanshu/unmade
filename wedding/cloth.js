@@ -1,7 +1,8 @@
 /* cloth.js: the tied cloth and its rings.
    One canvas lies over the page and carries every ring. In the beginning each ring is a tied knot;
    when the thread is pulled a wave runs over the cloth, the knots open and the rings take their places.
-   Pictures are lists of points {x, y, s, c}: place, size, dye. They are laid in rows along lines, the way the craft does it. */
+   Pictures are lists of points {x, y, s, c, o}: place, size, dye, dye in which it was laid. They are laid in rows along lines, the way the craft does it.
+   For a function there are nine: sun, hand, dhol, fire, palace, rings, lanterns, garlands, feast. Each is a function of the width and height of its place. */
 (function () {
 'use strict'
 
@@ -105,7 +106,7 @@ function tiedSheet (L, W, H, dpr) {
 
 /* ---------- 2. Sprites: ring and knot ---------- */
 
-const DYES = [[255, 246, 226], [255, 201, 60], [168, 16, 38], [255, 146, 44], [255, 168, 190], [120, 176, 255]]
+const DYES = [[255, 246, 226], [255, 201, 60], [168, 16, 38], [255, 146, 44], [255, 168, 190], [120, 176, 255], [255, 252, 243]]
 const VAR = 8, CELL = 38 // one sprite cell, ring radius 13 inside it
 
 function ringAtlas () {
@@ -202,12 +203,12 @@ function along (pts, step, closed) { // points at even distances on a line
   return out
 }
 
-// the middle line of thin strokes: the shape is peeled until one pixel is left (Zhang and Suen), then walked
+// the middle line of thin strokes: the shape is peeled until one pixel is left (Zhang and Suen, but a point with only two neighbours stays: otherwise a thin slanting stroke, like the arms of a k, is eaten from its end), then walked
 function middle (a, w, h, cut) {
   const full = a.slice(), dots = []
   const m = new Uint8Array(w * h); let px = []; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (a[i]) { m[i] = 1; px.push(i) } }
   const o = [-w, 1 - w, 1, 1 + w, w, w - 1, -1, -w - 1]
-  for (let go = true; go;) { go = false; for (let s = 0; s < 2; s++) { const del = []; for (const i of px) { let n = 0, t = 0; for (let k = 0; k < 8; k++) { const v = m[i + o[k]]; n += v; if (!v && m[i + o[(k + 1) & 7]]) t++ } if (n < 2 || n > 6 || t !== 1) continue; const N = m[i - w], E = m[i + 1], S = m[i + w], O = m[i - 1]; if (s ? !(N && E && O) && !(N && S && O) : !(N && E && S) && !(E && S && O)) del.push(i) } if (del.length) { go = true; for (const i of del) m[i] = 0; px = px.filter(i => m[i]) } } }
+  for (let go = true; go;) { go = false; for (let s = 0; s < 2; s++) { const del = []; for (const i of px) { let n = 0, t = 0; for (let k = 0; k < 8; k++) { const v = m[i + o[k]]; n += v; if (!v && m[i + o[(k + 1) & 7]]) t++ } if (n < 3 || n > 6 || t !== 1) continue; const N = m[i - w], E = m[i + 1], S = m[i + w], O = m[i - 1]; if (s ? !(N && E && O) && !(N && S && O) : !(N && E && S) && !(E && S && O)) del.push(i) } if (del.length) { go = true; for (const i of del) m[i] = 0; px = px.filter(i => m[i]) } } }
   // take away every pixel the line does not need: then each one has two neighbours, except at ends and crossings
   for (const i of px) { let n = 0, c = 0; for (let k = 0; k < 8; k++) { n += m[i + o[k]]; if (!(k & 1) && !m[i + o[k]] && (m[i + o[k + 1]] || m[i + o[(k + 2) & 7]])) c++ } if (n > 1 && c === 1) m[i] = 0 }
   px = px.filter(i => m[i])
@@ -270,11 +271,17 @@ class Loom {
   constructor (w, h, p) { this.w = w; this.h = h; this.p = p; this.list = []; this.grid = new Map(); this.o = [0, 0, 1] }
   origin (x, y, k) { this.o = [x, y, k]; return this }
   free (x, y, d) { const g = 12, r = Math.ceil(d / g), a = Math.floor(x / g), b = Math.floor(y / g); for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const l = this.grid.get((b + j) * 4096 + a + i); if (l) for (const q of l) if ((q.x - x) ** 2 + (q.y - y) ** 2 < d * d) return false } return true }
-  put (x, y, c = 0, p = this.p, d = p * .84, z = .43) { if (d && !this.free(x, y, d)) return false; const q = { x, y, s: p * z, c }, k = Math.floor(y / 12) * 4096 + Math.floor(x / 12), l = this.grid.get(k); if (l) l.push(q); else this.grid.set(k, [q]); this.list.push(q); return true }
+  put (x, y, c = 0, p = this.p, d = p * .84, z = .43) { if (d && !this.free(x, y, d)) return false; const q = { x, y, s: p * z, c, o: c }, k = Math.floor(y / 12) * 4096 + Math.floor(x / 12), l = this.grid.get(k); if (l) l.push(q); else this.grid.set(k, [q]); this.list.push(q); return true }
   dot (x, y, c, p) { const o = this.o; return this.put(o[0] + x * o[2], o[1] + y * o[2], c, p) }
   line (pts, c, p = this.p, closed) { const o = this.o; for (const q of along(pts.map(a => [o[0] + a[0] * o[2], o[1] + a[1] * o[2]]), p, closed)) this.put(q[0], q[1], c, p) }
   ring (x, y, r, c, p) { const l = []; for (let i = 0; i < 60; i++) l.push([x + Math.cos(i / 60 * TAU) * r, y + Math.sin(i / 60 * TAU) * r]); this.line(l, c, p, true) }
   disc (x, y, r, c, p = this.p) { const k = this.o[2]; for (let q = r - p * .5 / k; q > p * .35 / k; q -= p / k) this.ring(x, y, q, typeof c === 'function' ? c(q / r) : c, p); this.dot(x, y, typeof c === 'function' ? c(0) : c, p) }
+  // edge by edge, so that every corner gets its ring
+  edges (pts, c, closed, p) { for (let i = closed ? 0 : 1; i < pts.length; i++) this.line([pts[(i || pts.length) - 1], pts[i]], c, p) }
+  // straight rows one under the other, each with its number of rings, centred on x
+  rows (x, y, n, c, d = .92) { n.forEach((m, j) => { for (let i = 0; i < m; i++) this.dot(x + i - (m - 1) / 2, y + j * d, typeof c === 'function' ? c(j, i, m) : c) }) }
+  // a round place that the field leaves empty
+  hold (x, y, r) { const o = this.o; for (let b = -r; b <= r; b += 2) for (let a = -r; a <= r; a += 2) if (a * a + b * b <= r * r) { const q = { x: o[0] + (x + a) * o[2], y: o[1] + (y + b) * o[2] }, k = Math.floor(q.y / 12) * 4096 + Math.floor(q.x / 12), l = this.grid.get(k); if (l) l.push(q); else this.grid.set(k, [q]) } }
   // rows of rings that follow the outline of whatever `draw` paints, from the edge inwards
   shape (draw, { c = 0, p = this.p, rows = 99, thin = true} = {}) {
     const o = this.o, M = mask(this.w, this.h, [o[2] * RES, 0, 0, o[2] * RES, o[0] * RES, o[1] * RES], draw), { w, h } = M, f = inside(M.a, w, h); let top = 0
@@ -312,15 +319,15 @@ class Loom {
     for (let i = 0; i < t; i++) for (let r = 0; r < 3; r++) for (let k = 0; k < 3 - r; k++) this.put((i + .5) * tw + (k - (2 - r) / 2) * p, y + dir * p * (2.35 + r * .9), r === 2 ? c2 : c, p)
   }
   // the field: groups of four, in staggered rows, wherever there is room
-  field (gap, c, c2, p = this.p, m = 1.5, y0 = 0, y1 = this.h) {
+  field (gap, c, c2, p = this.p, m = 1.5, y0 = 0, y1 = this.h, not = []) { // not: boxes that stay empty
     const nx = Math.max(2, Math.round(this.w / gap)), gx = this.w / nx, ny = Math.max(1, Math.round((y1 - y0) / (gap * .62))), gy = (y1 - y0) / ny, q = p * .62
-    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = (i + (j & 1) * .5) * gx, y = y0 + j * gy; if (x < p || x > this.w - p || y < y0 + p || y > y1 - p) continue; if ([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].every(a => this.free(x + a[0] * p, y + a[1] * p, p * m))) { this.put(x - q, y, c, p * .86, 0); this.put(x + q, y, c, p * .86, 0); this.put(x, y - q, c2, p * .86, 0); this.put(x, y + q, c2, p * .86, 0) } }
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = (i + (j & 1) * .5) * gx, y = y0 + j * gy; if (x < p || x > this.w - p || y < y0 + p || y > y1 - p || not.some(b => x > b[0] && y > b[1] && x < b[2] && y < b[3])) continue; if ([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].every(a => this.free(x + a[0] * p, y + a[1] * p, p * m))) { this.put(x - q, y, c, p * .86, 0); this.put(x + q, y, c, p * .86, 0); this.put(x, y - q, c2, p * .86, 0); this.put(x, y + q, c2, p * .86, 0) } }
   }
 }
 
 /* ---------- 4. The pictures ---------- */
 
-const CREAM = 0, YELLOW = 1, RED = 2, ORANGE = 3, PINK = 4, BLUE = 5
+const CREAM = 0, YELLOW = 1, RED = 2, ORANGE = 3, PINK = 4, BLUE = 5, WHITE = 6
 const arc = (x, y, rx, ry, a, b, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * TAU; return [x + Math.cos(t) * rx, y + Math.sin(t) * ry] })
 const curve = (a, b, c, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]] })
 
@@ -330,6 +337,24 @@ function word (L, text, x, y, maxW, maxH, c, p, least) { // one word in rings, c
   const k = Math.min(maxW / w, maxH / h), size = 200 * k, deva = DEVA.test(text), two = window.TWO === undefined ? !deva && size > p * 11 : window.TWO
   p = two ? clamp(size / 17, least * 1.2, p) : clamp(size / (deva ? 17 : 14.5), least * .9, p * 1.2)
   L.origin(0, 0, 1); L.letters(g => { g.font = face(text, size); g.fillText(text, x - w * k / 2 + m.actualBoundingBoxLeft * k, y + (up - dn) * k / 2) }, c, p, two ? 2 : 1, size * (deva ? .05 : .1))
+  const x2 = w * k / 2 + p, y2 = h * k / 2 + p * 1.4; return [x - x2, y - y2, x + x2, y + y2] // where the word stands. No flower may lie in there: above a Hindi letter it would read as a dot of the letter
+}
+
+// Every picture must be seen on every cloth, so the rings fit their dyes to the colour of the section they lie on. page.js has nothing to do for it:
+// only the dye in which a ring was laid (o) counts, whatever c says. On a light cloth (turmeric) light rings vanish and red ones stand out: there the dyes
+// change places, unless the picture is laid in red already. On a dark cloth a ring that comes too close to the colour of the cloth takes a lighter dye.
+const LIGHT = [RED, CREAM, RED, RED, CREAM, CREAM, WHITE], glow = c => [.2126, .7152, .0722].reduce((s, k, i) => s + k * Math.pow(c[i] / 255, 2.2), .05)
+function dress (list, cloth) {
+  if (!cloth) return list
+  const g = sheet(1, 1).getContext('2d'); g.fillStyle = cloth; g.fillRect(0, 0, 1, 1); const u = glow(g.getImageData(0, 0, 1, 1).data), laid = q => q.o ?? q.c
+  const to = u < .3 ? DYES.map((d, i) => glow(d) / u > 2.6 ? i : i === RED ? YELLOW : CREAM) : list.some(q => laid(q) === RED) ? DYES.map((d, i) => i) : LIGHT
+  for (const q of list) q.c = to[laid(q)]
+  return list
+}
+// four of them are drawn in ring widths, 43 across and 41 down: so they look the same in every box
+const inRings = draw => (w, h) => {
+  const p = Math.min(w / 43, h / 41, 12.6), L = new Loom(w, h, p); L.origin(w / 2, h / 2, p); draw(L, p)
+  L.origin(0, 0, 1); L.field(Math.max(p, 8.6) * 6.4, CREAM, YELLOW, p * .88, 2.3); return L.list
 }
 
 const PICTURES = {
@@ -337,12 +362,12 @@ const PICTURES = {
     const big = w > 520, p = big ? 11.5 : 8.8, L = new Loom(w, h, p), edge = p * 5.4, room = h - edge * 2 - p * 2, mh = room * .415, mid = h / 2
     L.border(p * .6, 1, CREAM, YELLOW); L.border(h - p * .6, -1, CREAM, YELLOW)
     const y1 = b ? edge + p + mh / 2 : mid, y2 = h - edge - p - mh / 2, least = big ? 5.4 : 4.5
-    word(L, a, w / 2, y1, w * .9, mh, CREAM, p, least)
+    const not = [word(L, a, w / 2, y1, w * .9, mh, CREAM, p, least)]
     if (b) { // between the names: a flower of seven, and a row to each side
-      word(L, b, w / 2, y2, w * .9, mh, CREAM, p, least); L.dot(w / 2, mid, CREAM); L.ring(w / 2, mid, p, YELLOW, p, 0)
+      not.push(word(L, b, w / 2, y2, w * .9, mh, CREAM, p, least)); L.dot(w / 2, mid, CREAM); L.ring(w / 2, mid, p, YELLOW, p, 0)
       for (const s of [-1, 1]) L.line([[w / 2 + s * p * 3, mid], [w / 2 + s * Math.min(w * .3, 190), mid]], YELLOW, p * .84)
     }
-    L.field(p * 6.4, YELLOW, CREAM, p * .82, 2.1, edge, h - edge)
+    L.field(p * 6.4, YELLOW, CREAM, p * .82, 2.1, edge, h - edge, not)
     return L.list
   },
   number (w, h, text, bare) { // the words under the number are real text, so the rings leave room for them
@@ -432,6 +457,65 @@ const PICTURES = {
     for (const [x, y] of [[-42, -40], [-26, -30], [-12, -43], [8, -45], [-44, -21], [46, -14], [13, -34]]) L.dot(x, y, YELLOW)
     return L.list
   },
+  rings: inRings((L, p) => { // two finger rings that hold each other, one with a stone
+    const A = [-6.9, 8.9], B = [6.7, 3.8], R = 9.7, off = (x, y, c) => Math.abs(Math.hypot(x - c[0], y - c[1]) - R)
+    // on one side of the line between the two centres this ring lies on top, on the other side the other one
+    const side = (x, y) => (B[0] - A[0]) * (y - A[1]) - (B[1] - A[1]) * (x - A[0]) < 0
+    const band = (c, o, up, col) => { for (const r of [R + 1, R, R - 1]) { const n = Math.round(TAU * r); for (let i = 0; i < n; i++) { const a = i / n * TAU, x = c[0] + Math.cos(a) * r, y = c[1] + Math.sin(a) * r; if (off(x, y, o) > 2.1 || side(x, y) !== up) L.dot(x, y, col) } } }
+    band(A, B, false, YELLOW); band(B, A, true, CREAM)
+    // the stone in its claws, and its light
+    const x = B[0], y = -8.3; L.dot(x, y - 10.4, YELLOW); L.dot(x, y - 11.4, YELLOW)
+    for (const s of [-1, 1]) {
+      L.edges([[x, y], [x + s * 6, y - 5.8], [x + s * 4, y - 8.3], [x, y - 8.3]], CREAM); L.edges([[x, y - 5.8], [x + s * 6, y - 5.8]], CREAM)
+      L.edges([[x + s * 2.6, y - 4.6], [x + s * .6, y - 1.9]], BLUE); L.edges([[x + s * .5, y - 7.1], [x + s * 3.5, y - 7.1]], BLUE)
+      L.edges([[x + s * 2, y + .2], [x + s * 4.2, y - 2.3]], YELLOW)
+      L.edges([[x + s * 7.8, y - 6.6], [x + s * 8.8, y - 6.8]], YELLOW); L.edges([[x + s * 6.3, y - 9.8], [x + s * 7, y - 10.6]], YELLOW)
+    }
+  }),
+  lanterns: inRings((L, p) => { // an arch, two lanterns, a thin moon
+    // the arch: a smooth line outside, small bows inside, two steps below
+    const bow = (a, b, z) => curve(a, [(a[0] + b[0]) / 2 + (b[1] - a[1]) * z, (a[1] + b[1]) / 2 - (b[0] - a[0]) * z], b)
+    for (const s of [-1, 1]) {
+      L.line(curve([0, -19.9], [15.6 * s, -17.4], [19.6 * s, -3]).concat([[19.6 * s, 17.2]]), YELLOW)
+      const c = [[0, -17.7], [5.2, -14.4], [11.8, -10.8], [16.4, -4]].map(q => [q[0] * s, q[1]])
+      for (let i = 0; i < 3; i++) L.line(bow(c[i], c[i + 1], s * (i ? .44 : .2)), CREAM)
+      L.line([c[3], [16.4 * s, 17.2]], CREAM)
+    }
+    L.line([[-19.8, 18.3], [19.8, 18.3]], CREAM); L.line([[-19.8, 19.3], [19.8, 19.3]], YELLOW)
+    const lamp = (x, y, r, top, cap, flame, foot) => { // chain, cap, glass, flame, foot
+      const a = y + cap.length * .92 + .08, H = Math.round(r * 1.85), b = a + H
+      L.line([[x, top], [x, y - 1]], YELLOW); L.rows(x, y, cap, YELLOW); L.rows(x, b + .95, foot, YELLOW)
+      L.edges([[x - r + 1, a], [x + r - 1, a], [x + r, a + H * .42], [x + r * .5, b], [x - r * .5, b], [x - r, a + H * .42]], CREAM, true)
+      L.rows(x, a + (H - flame.length * .92 + .92) / 2 + .1, flame, ORANGE)
+    }
+    lamp(-6.9, -5, 6, -13.6, [1, 3, 5, 7, 9], [1, 1, 2, 3, 4, 5, 4, 3], [5, 3, 1, 1]); lamp(9.8, -.4, 4.5, -12.6, [1, 3, 5, 7], [1, 1, 2, 3, 2], [3, 1, 1])
+    L.line(arc(3.7, -7, 4.9, 4.9, .085, .685), WHITE); L.line(arc(3.7, -7, 3.92, 3.92, .235, .535), WHITE)
+    L.hold(0, 0, 15) // no small motif in the evening sky, above all none beside the moon
+  }),
+  garlands: inRings((L, p) => { // two thick garlands, one through the other
+    const petals = (x, y, r, n, t, c) => { for (let i = 0; i < n; i++) L.dot(x + Math.cos(t + i / n * TAU) * r, y + Math.sin(t + i / n * TAU) * r, c) }
+    // the way of the left one: from its lowest flower to the right, up and round. Where it crosses the middle it meets the other one
+    const way = along(Array.from({ length: 181 }, (_, i) => { const a = (.25 - i / 180) * TAU, u = Math.sin(a); return [Math.cos(a) * (10.1 + u * 4.6) - 6.3, u * 14.3 - 3.7] }), .1), end = way.length - 1
+    const low = way.findIndex(q => q[0] > 0), high = low + way.slice(low).findIndex(q => q[0] < 0), F = []
+    for (const [i, j] of [[0, low], [low, high], [high, end]]) for (let k = 0, n = Math.round((j - i) / 46); k < n; k++) { const m = Math.round(i + (j - i) * k / n), q = way[m], r = way[Math.min(end, m + 5)]; F.push([q[0], q[1], Math.atan2(r[1] - q[1], r[0] - q[0]), !k && i]) }
+    for (const [s, c, heart, under] of [[1, YELLOW, ORANGE, low], [-1, CREAM, PINK, high]]) {
+      for (const [x, y, t, at] of F) if (at !== under) { const a = s > 0 ? t : Math.PI - t; L.dot(x * s, y, heart); petals(x * s, y, .96, 6, a, heart); petals(x * s, y, 1.95, 10, a, c) }
+      L.rows(F[0][0] * s, F[0][1] + 3, [1, 2, 3, 4], heart); L.rows(F[0][0] * s, F[0][1] + 6.7, [4, 4], c, 1)
+    }
+  }),
+  feast: inRings((L, p) => { // the big plate: rice in the middle, bowls around it, steam, a spoon
+    const bits = '1,3 3,1 3,8 5,5 6,10 7,2 8,7 9,11 9,4'.split(' ')
+    L.rows(0, .4, [4, 7, 9, 10, 11, 12, 12, 13, 13, 13, 11], (j, i) => bits.includes(j + ',' + i) ? ORANGE : WHITE)
+    const bowl = (x, y, r, c) => { // rim, what is in it, belly
+      L.line(arc(x, y, r, r * .42, 0, 1), CREAM, p, true); L.rows(x, y - .43, [7, 6], c, .86)
+      for (const s of [-1, 1]) L.line(curve([x, y + r * .95 + .3], [x + s * r * .8, y + r * .95 + .3], [x + s * (r - .3), y + 1.3]), CREAM)
+    }
+    bowl(-12.6, 5.6, 4.7, ORANGE); bowl(12.6, 5.6, 4.7, ORANGE); bowl(-6.6, -1.6, 4.4, YELLOW); bowl(6.6, -1.6, 4.4, YELLOW)
+    L.line(arc(0, 7.6, 20, 10.2, 0, 1), YELLOW, p, true); L.line(arc(0, 8.6, 20.4, 11, .02, .48), CREAM)
+    L.line(arc(-6.6, 13.8, 3.1, 1.6, 0, 1), CREAM, p, true); L.line([[-8.1, 13.8], [-5.1, 13.8]], CREAM); L.line([[-2.5, 13.8], [4.5, 13.8]], CREAM)
+    for (const y of [13.35, 14.25]) L.line([[5.4, y], [8.4, y]], CREAM); L.dot(9.2, 13.8, CREAM)
+    for (const [x, y, n] of [[-9.4, -5.6, 8.6], [0, -2, 16], [9.4, -5.6, 8.6]]) L.line(Array.from({ length: 30 }, (_, i) => [x + Math.sin(i / 29 * TAU) * 1.6, y - i / 29 * n]), WHITE)
+  }),
   people (w, h, n) { // one small figure for every guest, each fourth a child
     if (n > 10) return PICTURES.number(w, h, String(n), true)
     const cols = n < 6 ? Math.max(n, 2) : Math.ceil(n / 2), rowsN = n > 5 ? 2 : 1, big = w > 520, L = new Loom(w, h, big ? 11 : 8), cw = Math.min(w * .96 / cols, h / rowsN * .62), u = Math.min(cw / 40, h / rowsN / 90), p = clamp(u * 3.5, 4.8, big ? 11.5 : 8.6); L.p = p
@@ -455,7 +539,7 @@ const PICTURES = {
     return L.list
   },
   couple (w, h, a, b) { // the offer: drawn on undyed cotton, one dye only
-    const l = PICTURES.names(w, h, a, b); for (const q of l) q.c = q.c === YELLOW ? ORANGE : RED; return l
+    const l = PICTURES.names(w, h, a, b); for (const q of l) q.c = q.o = q.c === YELLOW ? ORANGE : RED; return l
   }
 }
 
@@ -474,14 +558,14 @@ function order (l) { const n = l.length, s = Math.max(1, Math.round(Math.sqrt(n 
 function size () {
   W = page.clientWidth; V = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1)
   CH = Math.min(Math.round(V * 1.34), Math.max(V, page.scrollHeight)); cv.width = Math.round(W * dpr); cv.height = Math.round(CH * dpr); cv.style.width = W + 'px'; cv.style.height = CH + 'px'; top = -1; lo = 0; hi = CH
-  N = W < 700 ? 1000 : 1600
+  N = W < 700 ? 1150 : 2050
 }
 function alloc () { X = new Float32Array(N); Y = new Float32Array(N); S = new Float32Array(N); C = new Uint8Array(N); FX = new Float32Array(N); FY = new Float32Array(N); FS = new Float32Array(N); FC = new Uint8Array(N); TX = new Float32Array(N); TY = new Float32Array(N); TS = new Float32Array(N); TC = new Uint8Array(N); D = new Float32Array(N); KI = new Int16Array(N) }
 
 function place (sc) { const r = sc.el.getBoundingClientRect(), b = page.getBoundingClientRect(); sc.x = r.left - b.left; sc.y = r.top - b.top; sc.w = r.width; sc.h = r.height }
 function points (sc) {
   const key = mark(sc)
-  if (sc.made !== key) { let l = sc.make(sc.w, sc.h); if (l.length > N) l = l.filter((_, i) => Math.floor(i * N / l.length) !== Math.floor((i - 1) * N / l.length)); sc.pts = order(l); sc.made = key }
+  if (sc.made !== key) { let l = dress(sc.make(sc.w, sc.h), ground(sc.el)); if (l.length > N) l = l.slice(0, N) /* the small flowers around a picture are laid last, they go first */; sc.pts = order(l); sc.made = key }
   return sc.pts
 }
 function aim (sc) { const l = points(sc), m = l.length; let last = -1; for (let i = 0; i < N; i++) { const j = m ? Math.floor(i * m / N) : 0, q = l[j] || { x: sc.w / 2, y: sc.h / 2, s: 0, c: 0 }; TX[i] = sc.x + q.x; TY[i] = sc.y + q.y; TS[i] = j === last ? 0 : q.s; TC[i] = q.c; last = j } }
@@ -599,7 +683,7 @@ function ringsOut (t) {
 }
 
 /* what the page calls */
-Cloth.pictures = PICTURES
+Cloth.pictures = PICTURES; Cloth.dress = dress
 Cloth.crinkle = (size, k) => crinkle(size, k, 1).toDataURL('image/png')
 Cloth.bleed = () => { // the soft edge where one dye runs into the next, as a mask that repeats sideways
   const w = 720, h = 150, c = sheet(w, h), q = c.getContext('2d'), im = q.createImageData(w, h), n = noiseTile(24, seeded(61)), n2 = noiseTile(120, seeded(62))
@@ -623,7 +707,8 @@ function ahead () { // lay the coming pictures while nothing moves, one at a tim
   if (mode === 'rest' && !raf) { const i = scenes.indexOf(now), s = scenes.slice(i + 1).concat(scenes.slice(0, i)).find(s => s.h > 20 && s.made !== mark(s)); if (!s) return; points(s) }
   setTimeout(ahead, 220)
 }
-const mark = s => s.key() + '|' + Math.round(s.w) + 'x' + Math.round(s.h)
+const mark = s => s.key() + '|' + Math.round(s.w) + 'x' + Math.round(s.h) + '|' + ground(s.el)
+const ground = e => { for (; e && e.nodeType === 1; e = e.parentNode) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'transparent' && !/, 0\)$/.test(c)) return c } return '' }
 function shift () { // the text above has grown or shrunk: carry the rings along
   if (!now) { scenes.forEach(place); return watch() } const x = now.x, y = now.y, w = now.w, h = now.h; scenes.forEach(place)
   if (now.h < 20) { S.fill(0); TS.fill(0); mode = 'rest'; now = null; ask(); return watch() } // its place is folded away
