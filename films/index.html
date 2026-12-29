@@ -28,6 +28,7 @@ h1{margin:0;white-space:normal}
 .does2 .main:active{transform:translateY(3px);box-shadow:0 1px 0 #A87600}
 .does2 button:disabled{opacity:1;cursor:default}
 .tell{min-height:1.5em;font-size:17px;font-weight:600}
+.line{display:block;width:100%;margin-top:8px;padding:10px 12px 8px;border:0;border-radius:4px;background:var(--chalk);text-align:left;font-weight:600;font-size:18px;line-height:1.35;cursor:pointer;-webkit-user-select:text;user-select:text}
 .dado p+p{margin-top:14px}
 @media (min-width:820px){.wall.first{padding:16px 0 90px}.row{grid-auto-columns:minmax(0,290px);justify-content:start;padding:0 max(var(--edge),calc((100vw - 1120px)/2 + var(--edge)))}}
 </style>
@@ -65,7 +66,7 @@ h1{margin:0;white-space:normal}
 <script>
 const THINGS = [
   { id: 'shop', ext: 'mp4', name: 'For shops', say: 'A film of 30 seconds.' },
-  { id: 'wedding', ext: 'mp4', name: 'For weddings', say: 'A film of 23 seconds.' },
+  { id: 'wedding', ext: 'mp4', name: 'For weddings', say: 'A film of 23 seconds. Write this with it, or your relatives ask whose wedding it is:', line: { hi: 'यह सिर्फ़ एक नमूना है, असली शादी नहीं। किनके नाम डाल दूँ?', en: 'An example, not a real wedding. Whose names shall I put in?' } },
   { id: 'picture', ext: 'png', name: 'For shops, as a picture', say: 'Loads at once, also with a weak network.' },
 ]
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e }
@@ -89,7 +90,8 @@ function draw () {
     }
     const a = el('a', SHARE ? '' : 'main', 'Save it'); a.href = file; a.download = 'unmade-' + file; does.append(a, tell)
     const hang = el('div'); hang.innerHTML = '<svg class="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M8 45 100 5 192 45"/><circle cx="100" cy="6" r="5"/></svg><span class="tin"></span>'
-    box.append(...hang.childNodes, pic, el('b', '', t.name), el('p', '', t.say), does); return box
+    const line = t.line && el('button', 'line', t.line[lang]); if (line) { line.type = 'button'; line.lang = lang; line.onclick = async () => { try { await navigator.clipboard.writeText(t.line[lang]); tell.textContent = 'The line is copied.' } catch { tell.textContent = 'Press on the line and hold to copy it.' } } }
+    box.append(...hang.childNodes, pic, el('b', '', t.name), el('p', '', t.say), ...(line ? [line] : []), does); return box
   }))
 }
 document.getElementById('which').onclick = e => { const b = e.target.closest('button'); if (b) { lang = b.dataset.l; draw() } }
