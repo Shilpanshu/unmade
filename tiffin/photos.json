@@ -1,0 +1,25 @@
+[
+ {
+  "file": "img/filter-coffee.webp",
+  "author": "mbigul (WordPress Photo Directory)",
+  "page": "https://wordpress.org/photos/photo/7626b2e810/",
+  "licence": "CC0 1.0",
+  "alt": "Two steel tumblers of frothy filter coffee, each in its bowl",
+  "changed": "cropped, made smaller"
+ },
+ {
+  "file": "img/benne-dosa.webp",
+  "author": "vgnavada (WordPress Photo Directory)",
+  "page": "https://wordpress.org/photos/photo/5916a28457/",
+  "licence": "CC0 1.0",
+  "alt": "A folded dosa with a melting piece of butter on it",
+  "changed": "cropped, made smaller, colour a little calmer"
+ },
+ {
+  "file": "img/wood.webp, img/steel.webp, img/paper.webp, img/icon.svg and all drawings in index.html and page.js",
+  "author": "UNMADE, drawn in code",
+  "page": "",
+  "licence": "own work",
+  "alt": ""
+ }
+]

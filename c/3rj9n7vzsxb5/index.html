@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UNMADE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A short film from UNMADE.">
+<meta property="og:title" content="UNMADE">
+<meta property="og:description" content="%SAY%">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#f3f1ea;color:#1b1d22;font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+body.on{overflow:hidden}
+#wait{min-height:100%;display:grid;place-content:center;justify-items:start;gap:14px;padding:24px;box-sizing:border-box;max-width:26em;margin:0 auto}
+#wait b{letter-spacing:.09em;font-size:15px}
+#wait p{margin:0}
+#bar{width:min(240px,60vw);height:4px;background:#1b1d2222}
+#bar i{display:block;height:100%;width:0;background:#1b1d22;transition:width .2s linear}
+button{font:inherit;color:#fff;background:#1b1d22;border:0;border-radius:4px;padding:12px 18px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid #1b1d22;outline-offset:3px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="wait"><b>UNMADE</b><p id="say" role="status">Opening the page.</p><div id="bar" aria-hidden="true"><i></i></div><button type="button" id="again" hidden>Try again</button></main>
+<noscript><p style="padding:24px">This page needs JavaScript.</p></noscript>
+<script>
+// The door of a locked page. The key is the part of the link behind #k=, which a browser never sends to a server.
+(() => {
+  const $ = i => document.getElementById(i), say = (t, retry) => { $('say').textContent = t; $('bar').hidden = true; $('again').hidden = !retry }
+  const NAME = 'door:' + location.pathname, NOKEY = 'This page opens only with its full link. Ask the person who sent it to you to send the link once more.'
+  const store = { get: () => { try { return localStorage.getItem(NAME) || '' } catch { return '' } }, set: k => { try { localStorage.setItem(NAME, k) } catch {} } }
+  const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { k: (h.get('k') || '').replace(/[^\w-]/g, ''), rest: h.get('to') || '' } }
+  // this part runs inside the opened page, before its own scripts: every file of the page has been given an address in this browser
+  const inside = (MAP, here) => {
+    const find = u => { if (typeof u !== 'string' || !u || /^(?:[a-z][\w+.-]*:|#|\/\/)/i.test(u)) return u; const m = /^([^?#]*)([^]*)$/.exec(u); let p; try { p = decodeURI(new URL(m[1] || '.', 'http://x/' + here).pathname.slice(1)) } catch { return u } const b = MAP[p] || (/(^|\/)$/.test(p) && MAP[p + 'index.html']); return b ? b + (m[2][0] === '#' ? m[2] : '') : u }
+    const set = v => typeof v === 'string' ? v.split(',').map(x => { const t = x.trim().split(/\s+/); t[0] = find(t[0]); return t.join(' ') }).join(', ') : v
+    const css = v => typeof v === 'string' && v.includes('url(') ? v.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (a, q, u) => { const n = find(u); return n === u ? a : 'url("' + n + '")' }) : v
+    const html = s => { s = String(s); return s.replace(/(\s(?:src|href|poster|xlink:href|data-src)\s*=\s*)(["'])([^"']*)\2/g, (a, n, q, u) => n + q + find(u) + q).replace(/(\ssrcset\s*=\s*)(["'])([^"']*)\2/g, (a, n, q, u) => n + q + set(u) + q).replace(/url\(\s*(&quot;|["']?)([^"')&]+)\1\s*\)/g, (a, q, u) => { const n = find(u); return n === u ? a : 'url(' + q + n + q + ')' }) }
+    window.__file = find
+    const wrap = (C, n, f) => { const d = C && Object.getOwnPropertyDescriptor(C.prototype, n); if (d && d.set) Object.defineProperty(C.prototype, n, { ...d, set (v) { d.set.call(this, f(v)) } }) }
+    for (const C of [window.HTMLImageElement, window.HTMLSourceElement, window.HTMLMediaElement, window.HTMLScriptElement, window.HTMLIFrameElement]) wrap(C, 'src', find)
+    for (const C of [window.HTMLImageElement, window.HTMLSourceElement]) wrap(C, 'srcset', set)
+    wrap(window.HTMLVideoElement, 'poster', find); wrap(window.HTMLLinkElement, 'href', find); wrap(window.HTMLAnchorElement, 'href', find); wrap(window.Element, 'innerHTML', html); wrap(window.Element, 'outerHTML', html)
+    const E = Element.prototype, at = (n, v) => { n = String(n).toLowerCase(); return n === 'srcset' ? set(v) : n === 'style' ? css(v) : /^(src|href|poster|xlink:href)$/.test(n) ? find(v) : v }
+    const sa = E.setAttribute, sn = E.setAttributeNS, ih = E.insertAdjacentHTML
+    E.setAttribute = function (n, v) { return sa.call(this, n, at(n, v)) }; E.setAttributeNS = function (s, n, v) { return sn.call(this, s, n, at(n, v)) }; E.insertAdjacentHTML = function (w, s) { return ih.call(this, w, html(s)) }
+    const S = CSSStyleDeclaration.prototype, sp = S.setProperty; S.setProperty = function (n, v, i) { return sp.call(this, n, css(v), i || '') }
+    for (const n of ['cssText', 'background', 'backgroundImage', 'maskImage', 'webkitMaskImage', 'mask', 'webkitMask', 'listStyleImage', 'borderImage', 'borderImageSource', 'content', 'filter']) { const d = Object.getOwnPropertyDescriptor(S, n); if (d && d.set) Object.defineProperty(S, n, { ...d, set (v) { d.set.call(this, css(v)) } }) }
+    // browsers that keep these on the style object itself and not on its family: write them through setProperty
+    const probe = document.createElement('i').style; for (const n of ['background', 'backgroundImage', 'maskImage']) if (!Object.getOwnPropertyDescriptor(S, n) && Object.getOwnPropertyDescriptor(probe, n)) Object.defineProperty(S, n, { configurable: true, get () { return this.getPropertyValue(n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())) }, set (v) { this.setProperty(n.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), v) } })
+    if (window.fetch) { const f = window.fetch; window.fetch = (u, o) => f.call(window, typeof u === 'string' ? find(u) : u, o) }
+    if (window.XMLHttpRequest) { const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u, ...r) { return o.call(this, m, typeof u === 'string' ? find(u) : u, ...r) } }
+    if (window.FontFace) { const F = window.FontFace; window.FontFace = function (n, s, d) { return new F(n, css(s), d) }; window.FontFace.prototype = F.prototype }
+  }
+  const text = b => new TextDecoder().decode(b)
+  const open = plain => {
+    const v = new DataView(plain), n = v.getUint32(0), list = JSON.parse(text(new Uint8Array(plain, 4, n))), from = 4 + n, map = {}
+    const body = e => new Uint8Array(plain, from + e[2], e[3]), url = (b, t) => URL.createObjectURL(new Blob([b], { type: t + (/^text|json|svg/.test(t) ? ';charset=utf-8' : '') }))
+    const near = (u, at) => { if (/^(?:[a-z][\w+.-]*:|#|\/\/)/i.test(u) || !u) return u; const m = /^([^?#]*)([^]*)$/.exec(u); let p; try { p = decodeURI(new URL(m[1] || '.', 'http://x/' + at).pathname.slice(1)) } catch { return u } const b = map[p] || (/(^|\/)$/.test(p) && map[p + 'index.html']); return b ? b + (m[2][0] === '#' ? m[2] : '') : u }
+    const kind = t => list.filter(e => t(e))
+    for (const e of kind(e => !/html|css/.test(e[1]))) map[e[0]] = url(body(e), e[1])
+    for (const e of kind(e => /css/.test(e[1]))) map[e[0]] = url(text(body(e)).replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (a, q, u) => { const w = near(u, e[0]); return w === u ? a : 'url("' + w + '")' }), e[1])
+    const pages = kind(e => /html/.test(e[1])).sort((a, b) => (a[0] === 'index.html') - (b[0] === 'index.html'))
+    for (const e of pages) {
+      let h = text(body(e)), first = '<script>(' + inside + ')(' + JSON.stringify(map).replace(/</g, '\\u003c') + ',' + JSON.stringify(e[0]) + ')<\/script>'
+      h = h.replace(/(<(?:img|source|script|link|iframe|video|audio|image|use|a|embed|track)\b[^>]*?\s(?:src|href|poster|xlink:href)\s*=\s*)(["'])([^"']*)\2/gi, (a, n, q, u) => n + q + near(u, e[0]) + q)
+      h = h.replace(/(\s(?:src|poster)\s*=\s*)(["'])([^"':]+)\2/gi, (a, n, q, u) => n + q + near(u, e[0]) + q)
+      h = h.replace(/(\ssrcset\s*=\s*)(["'])([^"']*)\2/gi, (a, n, q, u) => n + q + u.split(',').map(x => { const t = x.trim().split(/\s+/); t[0] = near(t[0], e[0]); return t.join(' ') }).join(', ') + q)
+      h = h.replace(/(<style\b[^>]*>)([^]*?)(<\/style>)/gi, (a, x, c, y) => x + c.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (z, q, u) => { const w = near(u, e[0]); return w === u ? z : 'url("' + w + '")' }) + y)
+      h = h.replace(/(\sstyle\s*=\s*")([^"]*)"/gi, (a, n, c) => n + c.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (z, q, u) => { const w = near(u, e[0]); return w === u ? z : "url('" + w + "')" }) + '"')
+      h = /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + first) : first + h
+      map[e[0]] = url(h, 'text/html')
+    }
+    return { start: map['index.html'], title: (/<title>([^<]*)<\/title>/i.exec(text(body(list.find(e => e[0] === 'index.html')))) || [])[1] }
+  }
+  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+  let on = ''
+  const start = async () => {
+    const { k: given, rest } = read(), k = given || store.get(); if (!k) return say(NOKEY)
+    if (on === k) return
+    if (!(window.crypto && crypto.subtle)) return say('This browser is too old for this page. Please open the link in Chrome or Safari.')
+    $('say').textContent = 'Opening the page.'; $('bar').hidden = false; $('again').hidden = true
+    let box; try {
+      const r = await fetch('box.json', { cache: 'no-cache' }); if (!r.ok) return say(r.status === 404 ? 'This page is no longer online. Write to the person who sent you the link.' : 'The page could not be loaded.', r.status !== 404)
+      const all = +r.headers.get('content-length') || 0; if (!r.body || !r.body.getReader || !all) box = new Uint8Array(await r.arrayBuffer())
+      else { const g = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await g.read(); if (done) break; parts.push(value); n += value.length; $('bar').firstElementChild.style.width = Math.min(100, n / all * 100) + '%' } box = new Uint8Array(n); let at = 0; for (const p of parts) { box.set(p, at); at += p.length } }
+    } catch { return say('There is no network at the moment. Your link is right.', true) }
+    let plain; try { const key = await crypto.subtle.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']); plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.subarray(0, 12) }, key, box.subarray(12)) } catch { return say(NOKEY) }
+    const page = open(plain), f = document.createElement('iframe'); f.title = page.title || 'Page'; f.allow = 'clipboard-write; web-share; fullscreen'
+    f.src = page.start + (rest ? '#' + rest : ''); if (page.title) { const d = document.createElement('i'); d.innerHTML = page.title; document.title = d.textContent }
+    document.querySelectorAll('iframe').forEach(x => x.remove()); document.body.append(f); document.body.classList.add('on'); $('wait').hidden = true; on = k; store.set(k); f.addEventListener('load', () => { try { f.contentWindow.focus() } catch {} }, { once: true })
+  }
+  $('again').onclick = start; addEventListener('hashchange', () => { if (read().k) start() }); start()
+})()
+</script>
+</body>
+</html>
