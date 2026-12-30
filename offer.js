@@ -4,7 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
 
 const TEXT = {
   en: {
-    shop: 'Your Shop', field: 'Type the name of your shop', under: 'Type your name below', painted: 'Painted in one second', group: 'What do you do?',
+    shop: 'Your Shop', field: 'Type the name of your shop', under: 'Type your name, it appears here', painted: 'Painted in one second', group: 'What do you do?',
     h1: 'Your shop has a board.\nNow give it a website.', lead: 'We make your website first. You look at it on your phone. You pay only if you like it.',
     price: '₹12,999 once. The first year is included, after that ₹2,499 a year.', go: 'See finished examples',
     exh: 'Finished examples', exp: 'The places are invented, the websites work. Try to book, to order, to choose a class.',
@@ -33,7 +33,7 @@ const TEXT = {
     msg: (n, l) => `Hello, this is my place: ${n ? n + ', ' : ''}${l}. Please make my website. I pay only if I like it.`,
   },
   hi: {
-    shop: 'आपकी दुकान', field: 'अपनी दुकान का नाम लिखिए', under: 'नीचे अपना नाम लिखिए', painted: 'एक सेकंड में तैयार', group: 'आपका काम क्या है?',
+    shop: 'आपकी दुकान', field: 'अपनी दुकान का नाम लिखिए', under: 'अपना नाम लिखिए, यहाँ दिखेगा', painted: 'एक सेकंड में तैयार', group: 'आपका काम क्या है?',
     h1: 'आपका बोर्ड तो है।\nअब वेबसाइट भी हो जाए।', lead: 'पहले हम वेबसाइट बनाएँगे। आप उसे अपने फ़ोन पर देखिए। पसंद आए, तभी पैसे दीजिए।',
     price: '₹12,999 एक बार। पहला साल शामिल, उसके बाद ₹2,499 सालाना।', go: 'नमूने देखिए',
     exh: 'तैयार नमूने', exp: 'जगहें काल्पनिक हैं, वेबसाइटें सचमुच चलती हैं। अपॉइंटमेंट लेकर देखिए, केक बनाकर देखिए, क्लास चुनकर देखिए।',

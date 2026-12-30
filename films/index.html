@@ -31,7 +31,7 @@ h1{margin:0;white-space:normal}
 .line{display:block;width:100%;margin-top:8px;padding:10px 12px 8px;border:0;border-radius:4px;background:var(--chalk);text-align:left;font-weight:600;font-size:18px;line-height:1.35;cursor:pointer;-webkit-user-select:text;user-select:text}
 .dado p+p{margin-top:14px}
 .price a{overflow-wrap:anywhere}
-@media (min-width:820px){.wall.first{padding:16px 0 90px}.row{grid-auto-columns:minmax(0,290px);justify-content:start;padding:0 max(var(--edge),calc((100vw - 1120px)/2 + var(--edge)))}}
+@media (min-width:820px){.wall.first{padding:16px 0 90px}.row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:44px 26px;max-width:1120px;margin-top:30px;padding:0 var(--edge)}.cal{width:auto;min-width:0}}
 </style>
 <meta name="description" content="Three short films and a picture. Put one in your status and see who writes.">
 <meta property="og:type" content="website">
