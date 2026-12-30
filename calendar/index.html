@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your shop’s own calendar for 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free: type the name of your shop and get your own calendar for 2027 and a film for your WhatsApp status.">
+<meta name="theme-color" content="#BFDAE4">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Tillana:wght@800&family=Alfa+Slab+One&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNMADE">
+<meta property="og:title" content="Your shop’s own calendar for 2027">
+<meta property="og:description" content="Free. Type the name of your shop, send the calendar to your customers.">
+<meta property="og:url" content="https://shilpanshu.github.io/unmade/calendar/">
+<meta property="og:image" content="https://shilpanshu.github.io/unmade/calendar/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top"><b>UNMADE</b><button type="button" id="lang" lang="hi">हिंदी</button></header>
+<main>
+<section class="wall" id="wall">
+  <canvas id="hang" aria-hidden="true"></canvas>
+  <div class="hold two">
+    <div class="ask">
+      <h1 data-t="h1">Your shop’s own calendar for 2027</h1>
+      <input id="shop" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <p class="tell" id="tell" role="status"></p>
+      <p class="sure" data-t="sure">Free. No app, no login.</p>
+    </div>
+    <div class="place" id="place"><div class="pad" id="pad"></div></div>
+    <p class="hint"><button type="button" id="tear" data-t="tear">Pull off the last page of 2026</button></p>
+    <div class="more">
+      <label for="line" data-t="linel">Phone or address, if you like</label>
+      <input id="line" type="text" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done">
+      <div class="colours" id="colours" role="group"></div>
+      <label for="two" class="also" data-t="twol">Months and days also in</label>
+      <div class="pick"><select id="two"></select></div>
+    </div>
+  </div>
+</section>
+<section class="dado">
+  <div class="hold gifts">
+    <h2 data-t="freeh">Both are free</h2>
+    <p class="lead" data-t="freep">For your own shop, or as a gift for one you like.</p>
+    <article id="g-film">
+      <h3 data-t="fh">A film for your status</h3>
+      <p data-t="fp">Eight seconds. The last page of 2026 is torn off, and 2027 begins under your name.</p>
+      <button type="button" class="go" id="film"><i></i><span data-t="fb">Make my film</span></button>
+      <div class="out" id="out-film" hidden></div>
+    </article>
+    <article id="g-year">
+      <h3 data-t="yh">A calendar for your customers</h3>
+      <p data-t="yp">One picture with all twelve months and the festivals. Send it to everybody who buys from you.</p>
+      <button type="button" class="go" id="year"><i></i><span data-t="yb">Make my calendar</span></button>
+      <div class="out" id="out-year" hidden></div>
+    </article>
+    <p class="small" data-t="priv">Everything is drawn on your own phone. We do not see what you type.</p>
+  </div>
+</section>
+<section class="wall last">
+  <div class="hold">
+    <h2 data-t="oh">Your shop has a calendar. Now give it a website.</h2>
+    <p class="say" data-t="op">We make your website first. You look at it on your phone. You pay only if you like it.</p>
+    <a class="go dark" id="board" href="../" data-t="ob">See how it goes</a>
+    <footer><p data-t="foot">UNMADE is a small studio of three friends from Bengaluru.</p><p data-t="moon">Some festivals move by a day, with the moon or from state to state.</p></footer>
+  </div>
+</section>
+</main>
+<script src="paper.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="mp4.js"></script>
+<script src="feasts.js"></script>
+<script src="calendar.js"></script>
+</body>
+</html>

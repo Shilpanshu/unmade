@@ -1,0 +1,45 @@
+/* feasts.js: the festivals on the 2027 calendar. [first day, last day, English, Hindi, red]
+   Red = one of the 17 gazetted holidays of the central government. Two days = the official lists of the states differ (both days are marked).
+   Checked on 30 December 2026 against: central government, Office Memorandum F.No.12/2/2023-JCA of 16 July 2026 (dopt.gov.in); stock exchange circular NSE/CMTR/78111;
+   Reserve Bank of India, bank holidays 2027 of all offices; Karnataka, notification DPAR 12 HHL 2026; two almanacs (drikpanchang.com, prokerala.com).
+   Akshaya Tritiya and Dhanteras come from the two almanacs only: no office closes on them, but they are big buying days. 1 May and 1 November are fixed days.
+   Baisakhi, Varamahalakshmi (Karnataka, restricted holiday), Navratri (first day) and Chhath (evening offering): added on 30 December after a second look at drikpanchang.com, prokerala.com and the state lists. Vishu is left out: the sources differ between 14 and 15 April. */
+window.FEASTS = [
+  ['01-01', '01-01', 'New Year', 'नया साल', 0],
+  ['01-14', '01-15', 'Sankranti, Pongal', 'संक्रांति, पोंगल', 0],
+  ['01-26', '01-26', 'Republic Day', 'गणतंत्र दिवस', 1],
+  ['02-11', '02-11', 'Vasant Panchami', 'वसंत पंचमी', 0],
+  ['03-06', '03-06', 'Maha Shivaratri', 'महाशिवरात्रि', 0],
+  ['03-10', '03-10', 'Eid ul-Fitr', 'ईद-उल-फ़ितर', 1],
+  ['03-22', '03-23', 'Holi', 'होली', 1],
+  ['03-26', '03-26', 'Good Friday', 'गुड फ़्राइडे', 1],
+  ['04-07', '04-07', 'Ugadi, Gudi Padwa', 'उगादी, गुड़ी पड़वा', 0],
+  ['04-14', '04-14', 'Ambedkar Jayanti', 'अंबेडकर जयंती', 0],
+  ['04-14', '04-14', 'Baisakhi', 'बैसाखी', 0],
+  ['04-15', '04-15', 'Ram Navami', 'राम नवमी', 1],
+  ['04-19', '04-19', 'Mahavir Jayanti', 'महावीर जयंती', 1],
+  ['05-01', '05-01', 'May Day', 'मज़दूर दिवस', 0],
+  ['05-09', '05-09', 'Akshaya Tritiya', 'अक्षय तृतीया', 0],
+  ['05-17', '05-17', 'Bakrid', 'बकरीद', 1],
+  ['05-20', '05-20', 'Buddha Purnima', 'बुद्ध पूर्णिमा', 1],
+  ['06-16', '06-16', 'Muharram', 'मुहर्रम', 1],
+  ['07-05', '07-05', 'Rath Yatra', 'रथ यात्रा', 0],
+  ['08-13', '08-13', 'Varamahalakshmi', 'वरमहालक्ष्मी', 0],
+  ['08-15', '08-15', 'Independence Day', 'स्वतंत्रता दिवस', 1],
+  ['08-15', '08-15', 'Eid-e-Milad', 'ईद-ए-मिलाद', 1],
+  ['08-17', '08-17', 'Raksha Bandhan', 'रक्षा बंधन', 0],
+  ['08-24', '08-25', 'Janmashtami', 'जन्माष्टमी', 1],
+  ['09-04', '09-04', 'Ganesh Chaturthi', 'गणेश चतुर्थी', 0],
+  ['09-12', '09-12', 'Onam', 'ओणम', 0],
+  ['09-30', '09-30', 'Navratri', 'नवरात्रि', 0],
+  ['10-02', '10-02', 'Gandhi Jayanti', 'गांधी जयंती', 1],
+  ['10-09', '10-10', 'Dussehra', 'दशहरा', 1],
+  ['10-18', '10-18', 'Karwa Chauth', 'करवा चौथ', 0],
+  ['10-27', '10-27', 'Dhanteras', 'धनतेरस', 0],
+  ['10-28', '10-29', 'Diwali', 'दिवाली', 1],
+  ['10-31', '10-31', 'Bhai Dooj', 'भाई दूज', 0],
+  ['11-01', '11-01', 'Kannada Rajyotsava', 'कन्नड राज्योत्सव', 0],
+  ['11-04', '11-04', 'Chhath Puja', 'छठ पूजा', 0],
+  ['11-14', '11-14', 'Guru Nanak Jayanti', 'गुरु नानक जयंती', 1],
+  ['12-25', '12-25', 'Christmas', 'क्रिसमस', 1],
+]
