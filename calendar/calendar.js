@@ -15,7 +15,7 @@ const TEXT = {
     priv: 'Everything is drawn on your own phone. We do not see what you type.', oh: 'Your shop has a calendar. Now give it a website.', op: 'We make your website first. You look at it on your phone. You pay only if you like it.', ob: 'See how it goes', obn: n => `See ${n} on a shop board`,
     foot: 'UNMADE is a small studio of three friends from Bengaluru.', moon: 'Some festivals may shift by a day, depending on the moon and the state.', wish: 'Happy New Year', note: 'The last page', by: 'Calendar by UNMADE: ' + SHORT,
     say: n => `Happy New Year from ${n}!`, sayyear: n => `Our calendar for 2027. Happy New Year from ${n}!`,
-    gift: n => `Happy New Year! This video is for ${n}. Put it in your status if you like it.`, giftyear: n => `Happy New Year! Here is the 2027 calendar for ${n}. It can go to all the customers.`, change: 'If you want another colour, or your phone number on it, tell me.', sure: 'Free. No app, no login.',
+    gift: n => `Happy New Year! This video is for ${n}. Put it in your status if you like it.`, giftyear: n => `Happy New Year! Here is the 2027 calendar for ${n}. It can go to all the customers.`, change: 'If you want another colour, your phone number on it, or to have it printed, tell me.', sure: 'Free. No app, no login.', paper: 'File for printing, A3', paperp: 'On paper: this file, ₹499. Any print shop can print from it, one sheet or a hundred.', papersay: n => `Here is the 2027 calendar for ${n} as a file for printing, size A3. Any print shop can print it from this file.`,
   },
   hi: {
     title: 'आपकी दुकान का अपना 2027 कैलेंडर', h1: 'आपकी दुकान का अपना 2027 कैलेंडर', field: 'अपनी दुकान का नाम लिखिए', shop: 'आपकी दुकान', linel: 'फ़ोन या पता, अगर लिखना चाहें', lineh: 'फ़ोन नंबर, मेन रोड', colour: 'कार्ड का रंग', twol: 'महीने और दिन इस भाषा में भी', only: 'सिर्फ़ अंग्रेज़ी',
@@ -27,7 +27,7 @@ const TEXT = {
     priv: 'सब कुछ आपके अपने फ़ोन पर बनता है। आप जो लिखते हैं, वह हम तक नहीं आता।', oh: 'कैलेंडर तो हो गया। अब वेबसाइट भी हो जाए।', op: 'पहले हम वेबसाइट बनाएँगे। आप उसे अपने फ़ोन पर देखिए। पसंद आए, तभी पैसे दीजिए।', ob: 'देखिए कैसे होगा', obn: n => `बोर्ड पर देखिए: ${n}`,
     foot: 'UNMADE बेंगलुरु का छोटा सा स्टूडियो है, तीन दोस्तों का।', moon: 'चाँद और राज्य के हिसाब से कुछ त्योहार एक दिन आगे-पीछे हो सकते हैं।', wish: 'नया साल मुबारक', note: 'आख़िरी पन्ना', by: 'Calendar by UNMADE: ' + SHORT,
     say: n => `${n} की तरफ़ से नया साल मुबारक!`, sayyear: n => `हमारा 2027 का कैलेंडर। ${n} की तरफ़ से नया साल मुबारक!`,
-    gift: n => `नया साल मुबारक! यह वीडियो ${n} के लिए है। अच्छा लगे तो अपने स्टेटस पर लगाइए।`, giftyear: n => `नया साल मुबारक! यह रहा ${n} का 2027 कैलेंडर। चाहें तो सभी ग्राहकों को भेज दीजिए।`, change: 'दूसरा रंग चाहिए या फ़ोन नंबर जोड़ना हो, तो मुझे बता दीजिए।', sure: 'मुफ़्त। न ऐप, न लॉगिन।',
+    gift: n => `नया साल मुबारक! यह वीडियो ${n} के लिए है। अच्छा लगे तो अपने स्टेटस पर लगाइए।`, giftyear: n => `नया साल मुबारक! यह रहा ${n} का 2027 कैलेंडर। चाहें तो सभी ग्राहकों को भेज दीजिए।`, change: 'दूसरा रंग चाहिए, फ़ोन नंबर जोड़ना हो या छपवाना हो, तो मुझे बता दीजिए।', sure: 'मुफ़्त। न ऐप, न लॉगिन।', paper: 'छपाई के लिए फ़ाइल, A3', paperp: 'काग़ज़ पर: यह फ़ाइल, ₹499। कोई भी प्रिंट वाला इससे छाप देगा, एक हो या सौ।', papersay: n => `यह रहा ${n} का 2027 कैलेंडर, छपाई के लिए A3 फ़ाइल में। कोई भी प्रिंट वाला इससे छाप देगा।`,
   },
 }
 let giver = false, lang = 'en', colour = 'yellow', scene = null, raf = 0, then = 0, made = {}
@@ -102,8 +102,33 @@ function show (kind, blob, file) { // the finished piece, and the way into Whats
   const p = document.createElement('p'); p.setAttribute('role', 'status'); const data = text => { const d = { files: [f], text }; return navigator.canShare(d) ? d : { files: [f] } }, can = touch && navigator.canShare && navigator.canShare({ files: [f] })
   const save = document.createElement('a'); save.className = 'go' + (can ? ' thin' : ''); save.href = url; save.download = file; save.textContent = t.save; save.onclick = () => { p.textContent = T().pc }
   if (can) { p.textContent = giver ? t.ready : film ? t.filmok : t.yearok; const go = (label, text, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'go' + cls; b.textContent = label; b.onclick = async () => { try { await navigator.share(data(text)); p.textContent = giver ? T().given : T().sent } catch (e) { if (e.name !== 'AbortError') p.textContent = T().fail } }; return b }; out.append(p, ...(giver ? [go(t.give, gift, ''), go(t.send, say, ' thin')] : [go(t.send, say, ''), go(t.give, gift, ' thin')]), save) } else out.append(save, p)
+  if (giver && !film) press(out)
   $(kind).hidden = true; out.querySelector('.go').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' })
 }
+function pdf (jpg, w, h) { // one picture on one A3 sheet
+  const t = s => new TextEncoder().encode(s), parts = [], at = []; let n = 0; const put = b => { parts.push(b); n += b.length }, obj = (i, head, body) => { at[i] = n; put(t(`${i} 0 obj\n${head}\n`)); if (body) { put(t('stream\n')); put(body); put(t('\nendstream\n')) } put(t('endobj\n')) }
+  const page = t('q 841.89 0 0 1190.55 0 0 cm /P Do Q'); put(t('%PDF-1.4\n')); put(new Uint8Array([37, 226, 227, 207, 211, 10]))
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>'); obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 1190.55] /Resources << /XObject << /P 5 0 R >> >> /Contents 4 0 R >>'); obj(4, `<< /Length ${page.length} >>`, page)
+  obj(5, `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`, jpg)
+  const x = n; put(t(`xref\n0 6\n0000000000 65535 f \n${at.slice(1).map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`)); return new Blob(parts, { type: 'application/pdf' })
+}
+async function paper () { // the calendar for a print shop: 250 dots an inch, small enough for the memory of a phone
+  await letters(options().name); const c = Art.year(2923 / 1320, { ...options(), foot: 'Calendar by UNMADE', year: 2027, feasts: dates(), moon: T().moon, print: true }), b = await new Promise(r => c.toBlob(r, 'image/jpeg', .93)); if (!b) throw new Error('no picture')
+  const out = pdf(new Uint8Array(await b.arrayBuffer()), c.width, c.height); c.width = c.height = 1; return out
+}
+function press (out) { // only for us: whoever came by a link with name= sees it under the finished calendar
+  const box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button'), t = T(), who = name(); box.className = 'paper'; p.textContent = t.paperp; b.type = 'button'; b.className = 'go thin'; b.textContent = t.paper; let file = null
+  b.onclick = async () => {
+    try {
+      if (!file) { b.disabled = true; b.textContent = t.busy(50); await new Promise(r => setTimeout(r, 60)); file = new File([await paper()], 'calendar-2027-a3' + (plain(who) ? '-' + plain(who) : '') + '.pdf', { type: 'application/pdf' }) }
+      b.disabled = false; const d = { files: [file], text: t.papersay(who) }
+      if (!(touch && navigator.canShare && navigator.canShare({ files: [file] }))) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); b.textContent = t.paper; p.textContent = t.pc; return }
+      if (b.dataset.ready) { await navigator.share(navigator.canShare(d) ? d : { files: [file] }); p.textContent = t.given } else { b.dataset.ready = 1; b.textContent = t.send; b.classList.remove('thin') } // a phone shares only right after a press, so the file comes first
+    } catch (e) { b.disabled = false; if (e.name !== 'AbortError') { console.warn(e); p.textContent = t.fail; b.textContent = b.dataset.ready ? t.send : t.paper } }
+  }
+  box.append(p, b); out.append(box)
+}
+const dates = () => (window.FEASTS || []).map(([a, b, en, hi, red]) => [a, b, lang === 'hi' ? hi : en, red])
 function stale () { for (const k of ['film', 'year']) if (made[k]) { const b = $(k), old = made[k].key !== key(k); b.hidden = !old; b.querySelector('span').textContent = old ? T().newer : T()[b.querySelector('span').dataset.t]; $('out-' + k).hidden = old } }
 $('film').onclick = async () => {
   const b = $('film'); if (b.getAttribute('aria-busy') || !need()) return; busy(b, 0)
@@ -116,8 +141,7 @@ $('film').onclick = async () => {
 $('year').onclick = async () => {
   const b = $('year'); if (b.getAttribute('aria-busy') || !need()) return; busy(b, .3); await new Promise(r => setTimeout(r, 60))
   try {
-    await letters(options().name); const feasts = (window.FEASTS || []).map(([a, b, en, hi, red]) => [a, b, lang === 'hi' ? hi : en, red])
-    const c = Art.year(4 / 3, { ...options(), year: 2027, feasts, moon: T().moon }), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); if (!blob) throw new Error('no picture')
+    await letters(options().name); const c = Art.year(4 / 3, { ...options(), year: 2027, feasts: dates(), moon: T().moon }), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); if (!blob) throw new Error('no picture')
     busy(b, null); show('year', blob, 'calendar-2027' + (plain(name()) ? '-' + plain(name()) : '') + '.jpg')
   } catch (e) { busy(b, null); console.warn(e); $('out-year').hidden = false; $('out-year').replaceChildren(Object.assign(document.createElement('p'), { textContent: T().fail })) }
 }

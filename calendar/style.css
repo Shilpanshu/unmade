@@ -64,6 +64,7 @@ article>p{margin-top:4px;max-width:30em;font-size:19px;line-height:1.42}
 .out .go{scroll-margin-bottom:22px}
 .out video,.out img{display:block;width:auto;max-width:min(100%,300px);height:auto;max-height:max(300px,54vh);max-height:max(300px,54svh);margin:0 auto;border-radius:6px;background:#0b2448}
 .out p{margin-top:12px;font-size:18px;line-height:1.4}
+.paper{margin-top:26px;padding-top:4px;border-top:2px solid rgba(246,247,241,.3)}
 .small{font-size:17px;opacity:.86}
 .last{padding:44px 0 34px}
 .say{max-width:32em;margin-top:10px;font-size:19px}

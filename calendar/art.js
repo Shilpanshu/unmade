@@ -220,12 +220,12 @@ function fall (c, list, t) {
 }
 
 /* ---------- twelve months on one sheet ---------- */
-function year (k, o) { // o: { name, line, colour, foot, year, feasts: [[first 'MM-DD', last, text, red]], wish, moon, two }
-  const W = 1080, H = 1920, s = sheet(W * k, H * k), c = s.getContext('2d'), p = COLOURS[o.colour] || COLOURS.yellow; c.scale(k, k)
+function year (k, o) { // o: { name, line, colour, foot, year, feasts: [[first 'MM-DD', last, text, red]], wish, moon, two, print }. print: the shape of an A3 sheet instead of a phone
+  const W = o.print ? 1320 : 1080, H = o.print ? 1867 : 1920, s = sheet(W * k, H * k), c = s.getContext('2d'), p = COLOURS[o.colour] || COLOURS.yellow; c.scale(k, k)
   c.fillStyle = p.g; c.fillRect(0, 0, W, H); rays(c, W / 2, 330, 2100, 34, dark(p.g) ? mix(p.g, '#FFFFFF', .075) : mix(p.g, '#FFFFFF', .3), .05); grain(c, 0, 0, W, H, .22); frame(c, 26, 26, W - 52, H - 52, 54, p.f, 7)
   painted(c, o.name, 84, 76, W - 168, o.line ? 236 : 286, p, 200)
   if (o.line) { c.fillStyle = p.u; c.textAlign = 'center'; let z = 42; c.font = font(z, 700); const w = c.measureText(o.line).width; if (w > W - 190) { z = 42 * (W - 190) / w; c.font = font(z, 700) } c.fillText(o.line, W / 2, 366) }
-  const X = 56, Y = 404, w = W - 112, h = 1330; shade(c, 'rgba(20,12,0,.42)', 26 * k, 5 * k, 14 * k); c.fillStyle = PAPER; c.fillRect(X, Y, w, h); none(c)
+  const X = 56, Y = 404, w = W - 112, h = o.print ? 1314 : 1330; shade(c, 'rgba(20,12,0,.42)', 26 * k, 5 * k, 14 * k); c.fillStyle = PAPER; c.fillRect(X, Y, w, h); none(c)
   c.textAlign = 'left'; c.fillStyle = RED; c.font = '400 74px "Alfa Slab One", serif'; const y4 = String(o.year); c.fillText(y4, X + 26, Y + 90); c.textAlign = 'right'; c.font = '400 54px "Shrikhand", "Tillana", serif'; if (/[\u0900-\u097F]/.test(o.wish)) c.font = '800 52px "Tillana", serif'; c.fillStyle = INK; c.fillText(o.wish, X + w - 26, Y + 84); bar(c, X + 26, Y + 108, w - 52, INK, 4)
   const cw = (w - 52 + 26) / 3, ch = (h - 130) / 4, inner = cw - 26, step = inner / 7
   let z2 = 27; if (SECOND[o.two]) MONTHS[o.two].forEach((b, i) => { c.font = font(31, 800, 'semi-expanded'); const a = c.measureText(MONTHS.en[i]).width; c.font = other(o.two, 27); z2 = Math.min(z2, Math.max(21, 27 * (inner - a - 15.5) / c.measureText(b).width)) }) // one size for all twelve
