@@ -14,8 +14,8 @@ const TEXT = {
     sorry: 'This phone cannot make the video. Please try it in Chrome or Safari. The calendar below works here too.', fail: 'That did not work. Please try once more.',
     priv: 'Everything is drawn on your own phone. We do not see what you type.', oh: 'Your shop has a calendar. Now give it a website.', op: 'We make your website first. You look at it on your phone. You pay only if you like it.', ob: 'See how it goes', obn: n => `See ${n} on a shop board`,
     foot: 'UNMADE is a small studio of three friends from Bengaluru.', moon: 'Some festivals may shift by a day, depending on the moon and the state.', wish: 'Happy New Year', note: 'The last page', by: 'Calendar by UNMADE: ' + SHORT,
-    say: n => `Happy New Year from ${n}!`, sayyear: n => `Our calendar for 2027. Happy New Year from ${n}!`,
-    gift: n => `Happy New Year! This video is for ${n}. Put it in your status if you like it.`, giftyear: n => `Happy New Year! Here is the 2027 calendar for ${n}. It can go to all the customers.`, change: 'If you want another colour, your phone number on it, or to have it printed, tell me.', sure: 'Free. No app, no login.', paper: 'File for printing, A3', paperp: 'On paper: this file, ₹499. Any print shop can print from it, one sheet or a hundred.', papersay: n => `Here is the 2027 calendar for ${n} as a file for printing, size A3. Any print shop can print it from this file.`,
+    say: n => `${DAY.en} from ${n}!`, sayyear: n => `Our calendar for 2027. ${DAY.en} from ${n}!`,
+    gift: n => `${DAY.en}! This video is for ${n}. Put it in your status if you like it.`, giftyear: n => `${DAY.en}! Here is the 2027 calendar for ${n}. It can go to all the customers.`, change: 'If you want another colour, your phone number on it, or to have it printed, tell me.', sure: 'Free. No app, no login.', paper: 'File for printing, A3', paperp: 'On paper: this file, ₹499. Any print shop can print from it, one sheet or a hundred.', papersay: n => `Here is the 2027 calendar for ${n} as a file for printing, size A3. Any print shop can print it from this file.`,
   },
   hi: {
     title: 'आपकी दुकान का अपना 2027 कैलेंडर', h1: 'आपकी दुकान का अपना 2027 कैलेंडर', field: 'अपनी दुकान का नाम लिखिए', shop: 'आपकी दुकान', linel: 'फ़ोन या पता, अगर लिखना चाहें', lineh: 'फ़ोन नंबर, मेन रोड', colour: 'कार्ड का रंग', twol: 'महीने और दिन इस भाषा में भी', only: 'सिर्फ़ अंग्रेज़ी',
@@ -26,13 +26,20 @@ const TEXT = {
     sorry: 'इस फ़ोन पर वीडियो नहीं बन पा रहा। Chrome या Safari में खोलकर देखिए। नीचे वाला कैलेंडर यहाँ भी बन जाएगा।', fail: 'नहीं हो पाया। एक बार फिर कोशिश कीजिए।',
     priv: 'सब कुछ आपके अपने फ़ोन पर बनता है। आप जो लिखते हैं, वह हम तक नहीं आता।', oh: 'कैलेंडर तो हो गया। अब वेबसाइट भी हो जाए।', op: 'पहले हम वेबसाइट बनाएँगे। आप उसे अपने फ़ोन पर देखिए। पसंद आए, तभी पैसे दीजिए।', ob: 'देखिए कैसे होगा', obn: n => `बोर्ड पर देखिए: ${n}`,
     foot: 'UNMADE बेंगलुरु का छोटा सा स्टूडियो है, तीन दोस्तों का।', moon: 'चाँद और राज्य के हिसाब से कुछ त्योहार एक दिन आगे-पीछे हो सकते हैं।', wish: 'नया साल मुबारक', note: 'आख़िरी पन्ना', by: 'Calendar by UNMADE: ' + SHORT,
-    say: n => `${n} की तरफ़ से नया साल मुबारक!`, sayyear: n => `हमारा 2027 का कैलेंडर। ${n} की तरफ़ से नया साल मुबारक!`,
-    gift: n => `नया साल मुबारक! यह वीडियो ${n} के लिए है। अच्छा लगे तो अपने स्टेटस पर लगाइए।`, giftyear: n => `नया साल मुबारक! यह रहा ${n} का 2027 कैलेंडर। चाहें तो सभी ग्राहकों को भेज दीजिए।`, change: 'दूसरा रंग चाहिए, फ़ोन नंबर जोड़ना हो या छपवाना हो, तो मुझे बता दीजिए।', sure: 'मुफ़्त। न ऐप, न लॉगिन।', paper: 'छपाई के लिए फ़ाइल, A3', paperp: 'काग़ज़ पर: यह फ़ाइल, ₹499। कोई भी प्रिंट वाला इससे छाप देगा, एक हो या सौ।', papersay: n => `यह रहा ${n} का 2027 कैलेंडर, छपाई के लिए A3 फ़ाइल में। कोई भी प्रिंट वाला इससे छाप देगा।`,
+    say: n => `${n} की तरफ़ से ${DAY.hi}!`, sayyear: n => `हमारा 2027 का कैलेंडर। ${n} की तरफ़ से ${DAY.hi}!`,
+    gift: n => `${DAY.hi}! यह वीडियो ${n} के लिए है। अच्छा लगे तो अपने स्टेटस पर लगाइए।`, giftyear: n => `${DAY.hi}! यह रहा ${n} का 2027 कैलेंडर। चाहें तो सभी ग्राहकों को भेज दीजिए।`, change: 'दूसरा रंग चाहिए, फ़ोन नंबर जोड़ना हो या छपवाना हो, तो मुझे बता दीजिए।', sure: 'मुफ़्त। न ऐप, न लॉगिन।', paper: 'छपाई के लिए फ़ाइल, A3', paperp: 'काग़ज़ पर: यह फ़ाइल, ₹499। कोई भी प्रिंट वाला इससे छाप देगा, एक हो या सौ।', papersay: n => `यह रहा ${n} का 2027 कैलेंडर, छपाई के लिए A3 फ़ाइल में। कोई भी प्रिंट वाला इससे छाप देगा।`,
   },
 }
+const DAY = dayOff() // which page is torn off: 31 December, then the day before Sankranti, Republic Day, Ugadi
+if (!DAY.old) { // the words of New Year give way to the day that comes next
+  const [e, h] = DAY.name
+  Object.assign(TEXT.en, { tear: 'Pull off the page', note: '', fp: `Eight seconds. A page is torn off, and ${e} begins under your name.` })
+  Object.assign(TEXT.hi, { tear: 'पन्ना फाड़िए', note: '', fp: `आठ सेकंड। एक पन्ना फटता है, और आपके नाम के नीचे ${h} का दिन आता है।` })
+}
+const fresh = DAY.old || DAY.id === 'sankranti' // so long the year's picture may say Happy New Year
 let giver = false, lang = 'en', colour = 'yellow', scene = null, raf = 0, then = 0, made = {}
 const T = () => TEXT[lang], clean = s => s.trim().replace(/\s+/g, ' '), name = () => clean($('shop').value), line = () => clean($('line').value)
-const options = () => ({ name: name() || T().shop, line: line(), colour, foot: T().by, wish: T().wish, note: T().note, two: second() })
+const options = () => ({ name: name() || T().shop, line: line(), colour, foot: T().by, wish: DAY[lang], note: T().note, two: second(), last: DAY.last, first: DAY.first })
 // the second language on the calendar: what the visitor chose, else the letters of the name, else the page's or the phone's own language, else English alone
 let picked = null
 const phone = (navigator.languages || []).map(l => l.slice(0, 2)).find(l => Art.SECOND[l]) || ''
@@ -113,7 +120,7 @@ function pdf (jpg, w, h) { // one picture on one A3 sheet
   const x = n; put(t(`xref\n0 6\n0000000000 65535 f \n${at.slice(1).map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`)); return new Blob(parts, { type: 'application/pdf' })
 }
 async function paper () { // the calendar for a print shop: 250 dots an inch, small enough for the memory of a phone
-  await letters(options().name); const c = Art.year(2923 / 1320, { ...options(), foot: 'Calendar by UNMADE', year: 2027, feasts: dates(), moon: T().moon, print: true }), b = await new Promise(r => c.toBlob(r, 'image/jpeg', .93)); if (!b) throw new Error('no picture')
+  await letters(options().name); const c = Art.year(2923 / 1320, { ...options(), wish: fresh ? T().wish : '', foot: 'Calendar by UNMADE', year: 2027, feasts: dates(), moon: T().moon, print: true }), b = await new Promise(r => c.toBlob(r, 'image/jpeg', .93)); if (!b) throw new Error('no picture')
   const out = pdf(new Uint8Array(await b.arrayBuffer()), c.width, c.height); c.width = c.height = 1; return out
 }
 function press (out) { // only for us: whoever came by a link with name= sees it under the finished calendar
@@ -135,13 +142,13 @@ $('film').onclick = async () => {
   try {
     await letters(options().name); const film = new Calendar.Film(options()), at = key('film')
     const blob = await Film.make({ width: 720, height: 1280, fps: film.fps, frames: film.frames, bitrate: 4500000, draw: i => film.frame(i), progress: (a, n) => busy(b, a / n) })
-    busy(b, null); show('film', blob, 'happy-new-year-' + (plain(name()) || '2027') + (/webm/.test(blob.type) ? '.webm' : '.mp4')); made.film.key = at; stale()
+    busy(b, null); show('film', blob, (DAY.old ? 'happy-new-year' : DAY.id) + '-' + (plain(name()) || '2027') + (/webm/.test(blob.type) ? '.webm' : '.mp4')); made.film.key = at; stale()
   } catch (e) { busy(b, null); console.warn(e); $('out-film').hidden = false; $('out-film').replaceChildren(Object.assign(document.createElement('p'), { textContent: e.message === 'no-film' ? T().sorry : T().fail })) }
 }
 $('year').onclick = async () => {
   const b = $('year'); if (b.getAttribute('aria-busy') || !need()) return; busy(b, .3); await new Promise(r => setTimeout(r, 60))
   try {
-    await letters(options().name); const c = Art.year(4 / 3, { ...options(), year: 2027, feasts: dates(), moon: T().moon }), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); if (!blob) throw new Error('no picture')
+    await letters(options().name); const c = Art.year(4 / 3, { ...options(), wish: fresh ? T().wish : '', year: 2027, feasts: dates(), moon: T().moon }), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92)); if (!blob) throw new Error('no picture')
     busy(b, null); show('year', blob, 'calendar-2027' + (plain(name()) ? '-' + plain(name()) : '') + '.jpg')
   } catch (e) { busy(b, null); console.warn(e); $('out-year').hidden = false; $('out-year').replaceChildren(Object.assign(document.createElement('p'), { textContent: T().fail })) }
 }

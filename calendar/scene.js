@@ -10,9 +10,9 @@ class Scene {
     this.size(w, h, K, X, Y, garland)
   }
   size (w, h, K, X, Y, garland) { Object.assign(this, { w, h, K, X, Y }); this.cv.width = w; this.cv.height = h; this.skin.size(w, h); this.garland = garland ? new Art.Garland(w, garland.y, garland.k) : null; this.petals = garland ? Art.petals(garland.petals || 60, w, garland.y + 30 * garland.k, garland.floor || h * 2, garland.k * 1.2) : [] }
-  paint (o) { // o: { name, line, colour, foot, wish, note, two }
+  paint (o) { // o: { name, line, colour, foot, wish, note, two, last, first }, last: the day that is torn off, first: the day below it
     const q = Math.min(1.5, Math.max(1, 520 / (PAD.w * this.K))) * this.K // small pages get a finer texture
-    this.under = Art.page(q, { date: FIRST, feast: o.wish, two: o.two }); this.top = Art.page(q, { date: LAST, note: o.note, two: o.two })
+    this.under = Art.page(q, { date: o.first || FIRST, feast: o.wish, two: o.two }); this.top = Art.page(q, { date: o.last || LAST, note: o.note, two: o.two })
     this.card = Art.card(this.K, o, this.under); this.skin.page(this.top); this.loose = !this.skin.g
   }
   lay () { this.sheet.lay(); this.since = -1; this.a = this.va = 0; this.gust = 0 }
