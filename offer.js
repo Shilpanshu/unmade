@@ -8,7 +8,7 @@ const TEXT = {
     h1: 'Your shop has a board.\nNow give it a website.', lead: 'We make your website first. You look at it on your phone. You pay only if you like it.',
     price: '₹12,999 once. The first year is included, after that ₹2,499 a year.', go: 'See finished examples',
     exh: 'Finished examples', exp: 'The places are invented, the websites work. Try to book, to order, to choose a class.',
-    c1: 'Dental clinic', c1p: 'Pick the problem, the day and the time.', c2: 'Home bakery', c2p: 'Build a cake and see its price at once.', c3: 'Gym', c3p: 'See the week and book a free trial.', c5: 'Tailor', c5p: 'Choose what you want sewn and when you need it.', c6: 'Tiffin room', c6p: 'Tap your idli and see when it is ready.',
+    c1: 'Dental clinic', c1p: 'Pick the problem, the day and the time.', c2: 'Home bakery', c2p: 'Build a cake and see its price at once.', c3: 'Gym', c3p: 'See the week and book a free trial.', c5: 'Tailor', c5p: 'Choose what you want sewn and when you need it.', c6: 'Tiffin room', c6p: 'Tap your idli and see when it is ready.', c7: 'Ladies’ salon', c7p: 'Pick what you need, see the price and the time.',
     howh: 'How it goes', d1: 'Today', d1p: 'Send your Google or Instagram link to the person who sent you this page.',
     d2: 'Within 3 days', d2p: 'You get a link to your finished website. Show it at home, to your staff, to a customer.',
     d3: 'Then you decide', d3p: 'Take your time. Nobody will call you every day.',
@@ -37,7 +37,7 @@ const TEXT = {
     h1: 'आपका बोर्ड तो है।\nअब वेबसाइट भी हो जाए।', lead: 'पहले हम वेबसाइट बनाएँगे। आप उसे अपने फ़ोन पर देखिए। पसंद आए, तभी पैसे दीजिए।',
     price: '₹12,999 एक बार। पहला साल शामिल, उसके बाद ₹2,499 सालाना।', go: 'नमूने देखिए',
     exh: 'तैयार नमूने', exp: 'जगहें काल्पनिक हैं, वेबसाइटें सचमुच चलती हैं। अपॉइंटमेंट लेकर देखिए, केक बनाकर देखिए, क्लास चुनकर देखिए।',
-    c1: 'डेंटल क्लिनिक', c1p: 'तकलीफ़, दिन और समय चुनिए।', c2: 'होम बेकरी', c2p: 'केक बनाइए, दाम तुरंत देखिए।', c3: 'जिम', c3p: 'पूरा हफ़्ता देखिए, मुफ़्त ट्रायल लीजिए।', c5: 'टेलर', c5p: 'क्या सिलवाना है और कब चाहिए, चुनिए।', c6: 'टिफ़िन रूम', c6p: 'इडली पर टैप कीजिए, देखिए कब तैयार होगी।',
+    c1: 'डेंटल क्लिनिक', c1p: 'तकलीफ़, दिन और समय चुनिए।', c2: 'होम बेकरी', c2p: 'केक बनाइए, दाम तुरंत देखिए।', c3: 'जिम', c3p: 'पूरा हफ़्ता देखिए, मुफ़्त ट्रायल लीजिए।', c5: 'टेलर', c5p: 'क्या सिलवाना है और कब चाहिए, चुनिए।', c6: 'टिफ़िन रूम', c6p: 'इडली पर टैप कीजिए, देखिए कब तैयार होगी।', c7: 'लेडीज़ सैलून', c7p: 'क्या करवाना है चुनिए, दाम और समय देखिए।',
     howh: 'कैसे होगा', d1: 'आज', d1p: 'जिसने आपको यह पेज भेजा है, उसी को अपना Google या Instagram लिंक भेज दीजिए।',
     d2: '3 दिन के अंदर', d2p: 'आपकी तैयार वेबसाइट का लिंक आ जाएगा। घर पर, स्टाफ़ को, किसी ग्राहक को दिखाइए।',
     d3: 'फिर फ़ैसला आपका', d3p: 'आराम से सोचिए। कोई रोज़ फ़ोन नहीं करेगा।',
@@ -147,7 +147,7 @@ $('copy').onclick = async () => {
 }
 
 // the examples open inside the page; the phone's own back button closes them
-const SITES = { clinic: 'c1', cakes: 'c2', gym: 'c3', tailor: 'c5', tiffin: 'c6', wedding: 'c4' }, FITS = { clinic: 'clinic', bakery: 'cakes', food: 'tiffin', gym: 'gym', boutique: 'tailor' }
+const SITES = { clinic: 'c1', cakes: 'c2', gym: 'c3', tailor: 'c5', tiffin: 'c6', salon: 'c7', wedding: 'c4' }, FITS = { clinic: 'clinic', bakery: 'cakes', food: 'tiffin', gym: 'gym', boutique: 'tailor', salon: 'salon' }
 let order = [...$('row').children].map(a => a.getAttribute('href').slice(1))
 function hang() { // the example of the visitor's own trade comes first
   const k = FITS[chosen], row = $('row'), first = k && row.querySelector(`a[href="#${k}"]`); if (!first || row.firstElementChild === first) return

@@ -85,7 +85,7 @@ h1{margin:0 0 14px;font-weight:800;font-size:clamp(28px,8.5vw,56px);line-height:
 .row{display:flex;gap:22px;margin-top:18px;padding:0 var(--edge) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--edge);scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .cal{flex:none;width:min(70vw,290px);scroll-snap-align:start;color:inherit;text-decoration:none;transform-origin:50% 5px;rotate:-.7deg}
-.cal:nth-child(2){rotate:.6deg}.cal:nth-child(3){rotate:-.4deg}.cal:nth-child(4){rotate:.5deg}.cal:nth-child(5){rotate:-.5deg}
+.cal:nth-child(2){rotate:.6deg}.cal:nth-child(3){rotate:-.4deg}.cal:nth-child(4){rotate:.5deg}.cal:nth-child(5){rotate:-.5deg}.cal:nth-child(6){rotate:.4deg}
 .string{display:block;width:100%;height:auto;margin-bottom:-2px}
 .string path{fill:none;stroke:#5A4632;stroke-width:1.6}
 .string circle{fill:#3A4048}
