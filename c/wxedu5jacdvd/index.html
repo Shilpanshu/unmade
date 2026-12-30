@@ -22,6 +22,7 @@ button{font:inherit;color:#fff;background:#1b1d22;border:0;border-radius:4px;pad
 button:focus-visible{outline:3px solid #1b1d22;outline-offset:3px}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
 [hidden]{display:none!important}
+.night,.night body{background:#141619;color:#e9edf1}.night #wait{justify-items:center;text-align:center}.night #wait b{display:none}.night #bar{order:-1;width:104px;height:104px;border-radius:50%;background:conic-gradient(#e9edf1 calc(var(--p,0)*1turn),#e9edf122 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 1.5px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,#0000 calc(100% - 1.5px),#000 calc(100% - 1px))}.night #bar i{display:none}.night button{background:#e9edf1;color:#141619;border-radius:26px;padding:12px 26px}.night button:focus-visible{outline-color:#e9edf1}.night iframe{background:#141619}.night.wait #say{position:absolute;opacity:0}
 </style>
 </head>
 <body>
@@ -30,7 +31,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
 <script>
 // The door of a locked page. The key is the part of the link behind #k=, which a browser never sends to a server.
 (() => {
-  const $ = i => document.getElementById(i), say = (t, retry) => { $('say').textContent = t; $('bar').hidden = true; $('again').hidden = !retry }
+  const $ = i => document.getElementById(i), say = (t, retry) => { document.documentElement.classList.remove('wait'); $('say').textContent = t; $('bar').hidden = true; $('again').hidden = !retry }
   const NAME = 'door:' + location.pathname, NOKEY = 'This page opens only with its full link. Ask the person who sent it to you to send the link once more.'
   const store = { get: () => { try { return localStorage.getItem(NAME) || '' } catch { return '' } }, set: k => { try { localStorage.setItem(NAME, k) } catch {} } }
   const read = () => { const h = new URLSearchParams(location.hash.slice(1)); return { k: (h.get('k') || '').replace(/[^\w-]/g, ''), rest: h.get('to') || '' } }
@@ -41,6 +42,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
     const css = v => typeof v === 'string' && v.includes('url(') ? v.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (a, q, u) => { const n = find(u); return n === u ? a : 'url("' + n + '")' }) : v
     const html = s => { s = String(s); return s.replace(/(\s(?:src|href|poster|xlink:href|data-src)\s*=\s*)(["'])([^"']*)\2/g, (a, n, q, u) => n + q + find(u) + q).replace(/(\ssrcset\s*=\s*)(["'])([^"']*)\2/g, (a, n, q, u) => n + q + set(u) + q).replace(/url\(\s*(&quot;|["']?)([^"')&]+)\1\s*\)/g, (a, q, u) => { const n = find(u); return n === u ? a : 'url(' + q + n + q + ')' }) }
     window.__file = find
+    try { if (parent !== window && parent.__late) window.__late = n => parent.__late(n) } catch {}
     const wrap = (C, n, f) => { const d = C && Object.getOwnPropertyDescriptor(C.prototype, n); if (d && d.set) Object.defineProperty(C.prototype, n, { ...d, set (v) { d.set.call(this, f(v)) } }) }
     for (const C of [window.HTMLImageElement, window.HTMLSourceElement, window.HTMLMediaElement, window.HTMLScriptElement, window.HTMLIFrameElement]) wrap(C, 'src', find)
     for (const C of [window.HTMLImageElement, window.HTMLSourceElement]) wrap(C, 'srcset', set)
@@ -75,7 +77,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
       h = /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + first) : first + h
       map[e[0]] = url(h, 'text/html')
     }
-    return { start: map['index.html'], title: (/<title>([^<]*)<\/title>/i.exec(text(body(list.find(e => e[0] === 'index.html')))) || [])[1] }
+    return { late: list.some(e => e[0] === '__late.json') ? JSON.parse(text(body(list.find(e => e[0] === '__late.json')))) : null, start: map['index.html'], title: (/<title>([^<]*)<\/title>/i.exec(text(body(list.find(e => e[0] === 'index.html')))) || [])[1] }
   }
   const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
   let on = ''
@@ -83,14 +85,17 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
     const { k: given, rest } = read(), k = given || store.get(); if (!k) return say(NOKEY)
     if (on === k) return
     if (!(window.crypto && crypto.subtle)) return say('This browser is too old for this page. Please open the link in Chrome or Safari.')
-    $('say').textContent = 'Opening the page.'; $('bar').hidden = false; $('again').hidden = true
+    $('say').textContent = 'Opening the page.'; document.documentElement.classList.add('wait'); $('bar').hidden = false; $('again').hidden = true
     let box; try {
       const r = await fetch('box.json', { cache: 'no-cache' }); if (!r.ok) return say(r.status === 404 ? 'This page is no longer online. Write to the person who sent you the link.' : 'The page could not be loaded.', r.status !== 404)
       const all = +r.headers.get('content-length') || 0; if (!r.body || !r.body.getReader || !all) box = new Uint8Array(await r.arrayBuffer())
-      else { const g = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await g.read(); if (done) break; parts.push(value); n += value.length; $('bar').firstElementChild.style.width = Math.min(100, n / all * 100) + '%' } box = new Uint8Array(n); let at = 0; for (const p of parts) { box.set(p, at); at += p.length } }
+      else { const g = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await g.read(); if (done) break; parts.push(value); n += value.length; $('bar').firstElementChild.style.width = Math.min(100, n / all * 100) + '%'; $('bar').style.setProperty('--p', Math.min(1, n / all)) } box = new Uint8Array(n); let at = 0; for (const p of parts) { box.set(p, at); at += p.length } }
     } catch { return say('There is no network at the moment. Your link is right.', true) }
-    let plain; try { const key = await crypto.subtle.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']); plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.subarray(0, 12) }, key, box.subarray(12)) } catch { return say(NOKEY) }
-    const page = open(plain), f = document.createElement('iframe'); f.title = page.title || 'Page'; f.allow = 'clipboard-write; web-share; fullscreen'
+    let plain, undo; try { const key = await crypto.subtle.importKey('raw', bytes(k), 'AES-GCM', false, ['decrypt']); undo = b => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12)); plain = await undo(box) } catch { return say(NOKEY) }
+    const page = open(plain), got = {}
+    // large files that the page asks for later: each stands in a locked file of its own
+    window.__late = page.late ? n => { const e = page.late[n]; return e ? got[n] ??= fetch(e[0], { cache: 'no-cache' }).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error('late ' + r.status))).then(b => undo(new Uint8Array(b))).then(b => URL.createObjectURL(new Blob([b], { type: e[1] }))).catch(x => { delete got[n]; throw x }) : null } : null
+    const f = document.createElement('iframe'); f.title = page.title || 'Page'; f.allow = 'clipboard-write; web-share; fullscreen'
     f.src = page.start + (rest ? '#' + rest : ''); if (page.title) { const d = document.createElement('i'); d.innerHTML = page.title; document.title = d.textContent }
     document.querySelectorAll('iframe').forEach(x => x.remove()); document.body.append(f); document.body.classList.add('on'); $('wait').hidden = true; on = k; store.set(k); f.addEventListener('load', () => { try { f.contentWindow.focus() } catch {} }, { once: true })
   }
